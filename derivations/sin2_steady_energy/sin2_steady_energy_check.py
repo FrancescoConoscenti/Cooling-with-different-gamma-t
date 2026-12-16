@@ -2,8 +2,8 @@
 
 Single qubit, XX coupling H_SM = gamma(t)/2 sigma_x tau_x, gamma(t) = gpk sin^2(pi t/tM),
 meter splitting omega_M uniform on [0, wmax] (Langbehn et al., App. C).
-Both invariant blocks are two-level problems H = delta/2 sz + gamma(t)/2 sx, so everything
-follows from the transition probability P(delta) of that problem, computed here by
+Both invariant blocks are two-level problems H = x/2 sz + gamma(t)/2 sx, so everything
+follows from the transition probability F_tM(x) of that problem (P(delta) in this code), computed here by
 piecewise-constant exponentials at segment midpoints. hbar = 1, energies in units of |omega_S|.
 
 Produces fig_G.pdf (cooling area) and fig_E.pdf (steady-state energy).
@@ -92,12 +92,12 @@ def fig_G():
     rect = np.array([np.pi / 2 * x * quad(j0, 0, x, limit=400)[0] for x in xs])
     fig, ax = plt.subplots(figsize=(5.2, 3.4))
     ax.loglog(xs, G, color=C1, lw=2, label=r"$\sin^2$ pulse, exact")
-    ax.loglog(xs[xs < 3], G_small(xs[xs < 3]), color=GREY, lw=1.2, ls="--", label=r"$3\pi x^2/16$")
+    ax.loglog(xs[xs < 3], G_small(xs[xs < 3]), color=GREY, lw=1.2, ls="--", label=r"$3\pi \xi^2/16$")
     xl = xs[xs > 15]
-    ax.loglog(xl, G_large(xl), color=C2, lw=1.2, ls=":", label="large-$x$ asymptote")
-    ax.loglog(xs, rect, color=C3, lw=2, label=r"rectangular, $(\pi/2)\,x\,\mathcal{J}(x)$")
-    ax.set_xlabel(r"$x=\gamma_{\rm pk}t_M$  (rectangular: $\gamma t_M$)")
-    ax.set_ylabel(r"$G(x)=t_M\int d\delta\,P(\delta)$")
+    ax.loglog(xl, G_large(xl), color=C2, lw=1.2, ls=":", label=r"large-$\xi$ asymptote")
+    ax.loglog(xs, rect, color=C3, lw=2, label=r"rectangular, $(\pi/2)\,\xi\,\mathcal{J}(\xi)$")
+    ax.set_xlabel(r"$\xi=\gamma_{\rm pk}t_M$  (rectangular: $\gamma t_M$)")
+    ax.set_ylabel(r"$G(\xi)=t_M\int dx\,F_{t_M}(x)$")
     ax.legend(frameon=False, fontsize=8)
     fig.tight_layout(); fig.savefig("fig_G.pdf"); fig.savefig("fig_G.png", dpi=180)
 
@@ -116,8 +116,8 @@ def fig_E():
         ax.loglog(tMs, [E_rect_eq20(gpk / 2, t) for t in tMs], color=C3, lw=1.2, ls="--", label="rectangular, same area")
         ax.loglog(tMs, E_formula, color=C1, lw=2, label=r"$\sin^2$: $T/(2I)$ with exact $G$")
         x = gpk * tMs
-        ax.loglog(tMs[x < 1.5], E_as_small[x < 1.5], color=GREY, lw=1.2, ls="--", label=r"$\sin^2$: small-$x$ closed form")
-        ax.loglog(tMs[x > 6], E_as_large[x > 6], color=C2, lw=1.2, ls=":", label=r"$\sin^2$: large-$x$ closed form")
+        ax.loglog(tMs[x < 1.5], E_as_small[x < 1.5], color=GREY, lw=1.2, ls="--", label=r"$\sin^2$: small-$\xi$ closed form")
+        ax.loglog(tMs[x > 6], E_as_large[x > 6], color=C2, lw=1.2, ls=":", label=r"$\sin^2$: large-$\xi$ closed form")
         ax.plot(tm_pts, E_pts, "o", ms=5, mfc="white", mec=C1, mew=1.5, label=r"$\sin^2$: exact averaged map")
         ax.set_title(rf"$\gamma_{{\rm pk}}=${gpk}$\,|\omega_S|$", fontsize=10)
         ax.set_xlabel(r"$|\omega_S|\,t_M$")
