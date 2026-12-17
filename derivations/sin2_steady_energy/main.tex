@@ -27,6 +27,13 @@ The question is how the cooling limit of a single qubit, Eq.~(20) of Langbehn \e
 \end{equation}
 of the note on the two modifications~\cite{note}. The coupling convention is that of Ref.~\cite{Langbehn} and of the code in this repository, $H_{\mathrm{SM}}(t)=\tfrac{\gamma(t)}{2}\,\sigma_x\otimes\tau_x$; the note~\cite{note} writes $\gamma(t)A\otimes\sigma_x$ without the factor $1/2$, so its $\gpk$ is half of the one used here.
 
+The strength of one collision is measured throughout by the dimensionless peak area (the Greek letter $\xi$, ``xi'')
+\begin{equation}
+  \xi\equiv\gpk\tM ,
+  \label{eq:xi}
+\end{equation}
+the peak coupling times the collision time. It fixes the pulse area, $A=\int_0^{\tM}\gamma(t)\,dt=\gpk\tM/2=\xi/2$, and hence the rotation of a resonant collision: on resonance the transition probability is exactly $\sin^2(\xi/4)$. Its analogue for the rectangular pulse is $\gamma\tM$, the argument of $\mathcal J$ in Eq.~(20) of Ref.~\cite{Langbehn}. Weak collisions have $\xi\ll1$, strong ones $\xi\gg1$.
+
 The structural part of Appendix~C carries over unchanged to any pulse shape: the two invariant blocks, the population recurrence, and the broad-distribution result
 \begin{equation}
   \Esi\simeq \wS\,\frac{T}{2I},\qquad
@@ -38,7 +45,7 @@ where $F_{\tM}(x)$ is, as in Eq.~(C37), the transition probability of a two-leve
 \begin{itemize}
 \item The heating integral $T$ involves only detunings $x\ge\wS\gg\gpk$, where first-order perturbation theory in $\gpk$ holds. The Fourier transform of the $\sin^2$ pulse decays as $x^{-3}$ instead of $x^{-1}$, so
   $T\simeq \tfrac{2\pi^4}{5}\,\gpk^2/(\wS^5\tM^4)$, smaller than the rectangular-pulse value $\gamma^2/(2\wS)$ by a factor of order $(\wS\tM)^{-4}$.
-\item The cooling integral can be written as $2I=G(\xi)/\tM$ with a universal function of the peak pulse area $\xi=\gpk\tM$. For $\xi\ll1$, $G=3\pi \xi^2/16$. For $\xi\gg\pi$ the pulse is adiabatic except near its switching on and off, the bare state is restored at the end of the collision (adiabatic return), and $G\simeq\kappa(\pi^2\xi)^{1/3}[1+R\cos(\xi/2-\varphi)]$ with $\kappa=1.375$, $R=0.722$, $\varphi=2.631$ (computed numerically from a universal endpoint problem). For a rectangular pulse, instead, $G$ grows linearly in $\xi$.
+\item The cooling integral can be written as $2I=G(\xi)/\tM$ with a universal function of the peak area $\xi$, Eq.~\eqref{eq:xi}. For $\xi\ll1$, $G=3\pi \xi^2/16$. For $\xi\gg\pi$ the pulse is adiabatic except near its switching on and off, the bare state is restored at the end of the collision (adiabatic return), and $G\simeq\kappa(\pi^2\xi)^{1/3}[1+R\cos(\xi/2-\varphi)]$ with $\kappa=1.375$, $R=0.722$, $\varphi=2.631$ (computed numerically from a universal endpoint problem). For a rectangular pulse, instead, $G$ grows linearly in $\xi$.
 \item The cooling limit becomes
   \begin{equation}
     \frac{\Esi}{\wS}\simeq
@@ -141,7 +148,7 @@ up to the irrelevant phase $e^{-ix\tM/2}$. The transition amplitude is thus, to 
 \end{equation}
 Through Eq.~\eqref{eq:F-def}, the transition probabilities of the two blocks are then $\Gamma_\nu\simeq F^{(1)}_{\tM}(\delta_\nu)$ and $\Gamma_\mu\simeq F^{(1)}_{\tM}(\delta_\mu)$, to first order in $\gamma$. Equation~\eqref{eq:P1} is the rectangular first-order result $\gamma^2\sin^2(x\tM/2)/x^2$ (the small-$\gamma$ limit of Eq.~(C37)) multiplied by a filter, with $\gamma\to\gpk/2$. Two checks: at $x=0$, $F^{(1)}_{\tM}=\gpk^2\tM^2/16=(A/2)^2$ with the pulse area $A=\int\gamma\,dt=\gpk\tM/2$, the small-angle limit of the exact resonant result $\sin^2(A/2)$; and the apparent pole at $x=\Omega$ is cancelled by the zero of $\sin^2(x\tM/2)$. For $x\gg\Omega$ the filter is $(\Omega/x)^4$, so the spectral tail falls off as $x^{-6}$ instead of $x^{-2}$. The reason is the standard one for Fourier tails: $\gamma$ and $\dot\gamma$ vanish at both ends of the pulse, and the first derivative that jumps there is $\ddot\gamma(0)=\ddot\gamma(\tM)=2\pi^2\gpk/\tM^2$. Each integration by parts gives one power of $1/x$, so the amplitude is $\propto\ddot\gamma/x^3$. For the rectangular pulse $\gamma$ itself jumps and the amplitude is $\propto\gamma/x$.
 
-\emph{Validity.} First order requires $|c^{(1)}(x)|\ll1$, and here cooling and heating differ. In the pair (heating) block the detuning is $\delta_\mu=\wM+\wS\ge\wS$, so $|c^{(1)}|\lesssim\gpk/\wS$, and much less in the tail: Eq.~\eqref{eq:P1} holds whenever $\gpk\ll\wS$, even for strong pulses (Sec.~\ref{sec:heating}). In the exchange (cooling) block the detuning $\delta_\nu=\wM-\wS$ passes through zero, where $c^{(1)}(0)=-\tfrac{i}{2}\int\gamma\,dt=-\tfrac{i}{4}\xi$ with $\xi=\gpk\tM$, Eq.~\eqref{eq:xi}. First order therefore describes the cooling resonance only for weak pulses, $\xi\ll1$; for $\xi\gtrsim1$ the exact resonant probability $\sin^2(\xi/4)$ saturates while $(\xi/4)^2$ grows, and Sec.~\ref{sec:cooling} treats this regime differently. This matches the condition $\gamma t\ll1$ stated after Eq.~(C32) for the rectangular pulse.
+\emph{Validity.} First order requires $|c^{(1)}(x)|\ll1$, and here cooling and heating differ. In the pair (heating) block the detuning is $\delta_\mu=\wM+\wS\ge\wS$, so $|c^{(1)}|\lesssim\gpk/\wS$, and much less in the tail: Eq.~\eqref{eq:P1} holds whenever $\gpk\ll\wS$, even for strong pulses (Sec.~\ref{sec:heating}). In the exchange (cooling) block the detuning $\delta_\nu=\wM-\wS$ passes through zero, where $c^{(1)}(0)=-\tfrac{i}{2}\int\gamma\,dt=-\tfrac{i}{4}\xi$, with $\xi$ from Eq.~\eqref{eq:xi}. First order therefore describes the cooling resonance only for weak pulses, $\xi\ll1$; for $\xi\gtrsim1$ the exact resonant probability $\sin^2(\xi/4)$ saturates while $(\xi/4)^2$ grows, and Sec.~\ref{sec:cooling} treats this regime differently. This matches the condition $\gamma t\ll1$ stated after Eq.~(C32) for the rectangular pulse.
 
 For a distribution that is flat, $p(\wM)\simeq p_0$, over the range where $F_{\tM}$ is appreciable (Appendix~C~6), Eqs.~(C60)--(C63) follow by the same change of variables:
 \begin{equation}
@@ -150,12 +157,7 @@ For a distribution that is flat, $p(\wM)\simeq p_0$, over the range where $F_{\t
 \end{equation}
 which is Eq.~\eqref{eq:E-general}, with $I$ and $T$ defined as in Eqs.~(C58)--(C59). The cooling integral $2I=\int_{-\infty}^{\infty}F_{\tM}\,dx$ is the full resonance area. The heating integral $T$ is the far tail beyond $\wS$. The remaining task is to evaluate these two integrals for the pulse~\eqref{eq:pulse}.
 
-$F_{\tM}(x)$ depends on $x$ and $\gpk$ only through $x\tM$ and the dimensionless peak area
-\begin{equation}
-  \xi\equiv\gpk\tM .
-  \label{eq:xi}
-\end{equation}
-Hence
+$F_{\tM}(x)$ depends on $x$ and $\gpk$ only through $x\tM$ and the peak area $\xi=\gpk\tM$, Eq.~\eqref{eq:xi}. Hence
 \begin{equation}
   2I=\frac{G(\xi)}{\tM},\qquad G(\xi)\equiv\int_{-\infty}^{\infty}d(x\tM)\,F_{\tM}(x) .
   \label{eq:G-def}
