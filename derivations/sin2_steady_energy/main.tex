@@ -68,35 +68,30 @@ The only change is in the block propagator. For a time-dependent coupling it is 
 \end{equation}
 where $\Oexp$ orders later times to the left. It is no longer given by Eq.~(C11), which relies on $H_\lambda^2\propto\mathbb 1$ being time independent. For $\delta_\lambda\neq0$, $[H_\lambda(t),H_\lambda(t')]\neq0$, and no closed form exists for the pulse~\eqref{eq:pulse}. For constant $\gamma$ the ordering is irrelevant and Eq.~\eqref{eq:U} reduces to Eq.~(C11).
 
-Each block is spanned by two joint meter--system states, ordered as in Eqs.~(C5)--(C6):
-\begin{center}
-\begin{tabular}{lccc}
-  block & $|1\rangle$ & $|2\rangle$ & $\delta_\lambda$\\[2pt]
-  \hline\\[-8pt]
-  exchange $\nu$ & $|{\uparrow_{\mathrm M}\downarrow_{\mathrm S}}\rangle$ & $|{\downarrow_{\mathrm M}\uparrow_{\mathrm S}}\rangle$ & $\wM-\ws$\\[3pt]
-  pair $\mu$ & $|{\uparrow_{\mathrm M}\uparrow_{\mathrm S}}\rangle$ & $|{\downarrow_{\mathrm M}\downarrow_{\mathrm S}}\rangle$ & $\wM+\ws$
-\end{tabular}
-\end{center}
-The Pauli matrices in Eq.~\eqref{eq:block} act in this two-dimensional space, with $\sigma_z|1\rangle=+|1\rangle$ and $\sigma_z|2\rangle=-|2\rangle$; as noted after Eq.~(C9), they are not operators on the system qubit. In both blocks $|2\rangle$ has the meter in its ground state and $|1\rangle$ has it excited, so a freshly prepared meter starts in $|2\rangle$. For $\ws>0$ the exchange transition $|2\rangle\to|1\rangle$ moves the system excitation into the meter (cooling), while the pair transition $|2\rangle\to|1\rangle$ excites both (heating).
-
-Following Eqs.~(C12)--(C18), define in each block the no-transition and transition amplitudes
+Following Eqs.~(C12)--(C18), define in each block the no-transition and transition amplitudes, starting from the state with the meter in its ground state,
 \begin{equation}
-  a_\lambda(t)=\langle2|U_\lambda(t)|2\rangle,\qquad c_\lambda(t)=\langle1|U_\lambda(t)|2\rangle ,
+\begin{aligned}
+  a_\nu(t)&=\langle{\downarrow_{\mathrm M}\uparrow_{\mathrm S}}|\,U_\nu(t)\,|{\downarrow_{\mathrm M}\uparrow_{\mathrm S}}\rangle, &\qquad
+  c_\nu(t)&=\langle{\uparrow_{\mathrm M}\downarrow_{\mathrm S}}|\,U_\nu(t)\,|{\downarrow_{\mathrm M}\uparrow_{\mathrm S}}\rangle,\\
+  a_\mu(t)&=\langle{\downarrow_{\mathrm M}\downarrow_{\mathrm S}}|\,U_\mu(t)\,|{\downarrow_{\mathrm M}\downarrow_{\mathrm S}}\rangle, &\qquad
+  c_\mu(t)&=\langle{\uparrow_{\mathrm M}\uparrow_{\mathrm S}}|\,U_\mu(t)\,|{\downarrow_{\mathrm M}\downarrow_{\mathrm S}}\rangle .
+\end{aligned}
   \label{eq:amplitudes}
 \end{equation}
-which reduce to Eqs.~(C12)--(C15) for constant $\gamma$ and obey $|a_\lambda|^2+|c_\lambda|^2=1$, Eq.~(C16), by unitarity. The exchange and pair-transition probabilities are, as in Eqs.~(C17)--(C18),
+Here $\sigma_z$ and $\sigma_x$ in Eq.~\eqref{eq:block} are Pauli matrices of the two-dimensional block, in the ordered bases $\{|{\uparrow_{\mathrm M}\downarrow_{\mathrm S}}\rangle,|{\downarrow_{\mathrm M}\uparrow_{\mathrm S}}\rangle\}$ for $\nu$ and $\{|{\uparrow_{\mathrm M}\uparrow_{\mathrm S}}\rangle,|{\downarrow_{\mathrm M}\downarrow_{\mathrm S}}\rangle\}$ for $\mu$ (Eqs.~(C5)--(C6)), with $\sigma_z=+1$ on the first state and $-1$ on the second; as noted after Eq.~(C9), they are not operators on the system qubit. In both blocks the second state has the meter in its ground state, so a freshly prepared meter starts there. For $\ws>0$, $c_\nu$ moves the excitation from the system to the meter (cooling) and $c_\mu$ excites both (heating). The amplitudes~\eqref{eq:amplitudes} reduce to Eqs.~(C12)--(C15) for constant $\gamma$ and obey $|a_\lambda|^2+|c_\lambda|^2=1$, Eq.~(C16), by unitarity. The exchange and pair-transition probabilities are, as in Eqs.~(C17)--(C18),
 \begin{equation}
   \Gamma_\nu=|c_\nu(\tM)|^2,\qquad \Gamma_\mu=|c_\mu(\tM)|^2 .
   \label{eq:Gammas}
 \end{equation}
 All later steps of Appendix~C~2 and~C~4 use only the block structure and unitarity, not the explicit form of $a_\lambda$ and $c_\lambda$. The Kraus operators (C19)--(C20), the population map (C22)--(C23), the averaged recurrence~(16) and the cooling limit~(18) therefore hold for any pulse.
 
-As in Eq.~(C37), $\Gamma_\nu$ and $\Gamma_\mu$ are values of one function, because the two blocks differ only in their detuning. Define
+As in Eq.~(C37), $\Gamma_\nu$ and $\Gamma_\mu$ are values of one function: in their ordered bases $H_\nu$ and $H_\mu$ are the same $2\times2$ matrix, differing only in the detuning $\delta_\lambda$. Writing it for the exchange block with $\delta_\nu$ replaced by a general detuning $x$,
 \begin{equation}
-  F_{\tM}(x)\equiv\Big|\langle1|\,\Oexp\!\Big[-i\int_0^{\tM}dt\,\Big(\frac{x}{2}\sigma_z+\frac{\gamma(t)}{2}\sigma_x\Big)\Big]\,|2\rangle\Big|^2 ,
-  \qquad \Gamma_\nu=F_{\tM}(\delta_\nu),\quad \Gamma_\mu=F_{\tM}(\delta_\mu).
+  F_{\tM}(x)\equiv\Big|\langle{\uparrow_{\mathrm M}\downarrow_{\mathrm S}}|\,\Oexp\!\Big[-i\int_0^{\tM}dt\,\Big(\frac{x}{2}\sigma_z+\frac{\gamma(t)}{2}\sigma_x\Big)\Big]\,|{\downarrow_{\mathrm M}\uparrow_{\mathrm S}}\rangle\Big|^2 ,
+  \qquad \Gamma_\nu=F_{\tM}(\delta_\nu),\quad \Gamma_\mu=F_{\tM}(\delta_\mu),
   \label{eq:F-def}
 \end{equation}
+where the same expression in the pair block, with $|{\uparrow_{\mathrm M}\downarrow_{\mathrm S}}\rangle\to|{\uparrow_{\mathrm M}\uparrow_{\mathrm S}}\rangle$ and $|{\downarrow_{\mathrm M}\uparrow_{\mathrm S}}\rangle\to|{\downarrow_{\mathrm M}\downarrow_{\mathrm S}}\rangle$, gives the identical function.
 For a rectangular pulse this is Eq.~(C37). For the pulse~\eqref{eq:pulse} it has no closed form. $F_{\tM}$ is even in $x$: conjugation with $\sigma_x$ maps $x\to-x$ and exchanges the off-diagonal elements of an SU(2) matrix, which have equal modulus. Equations~(C38)--(C39) therefore hold unchanged, $C(\wM)=F_{\tM}(\wM-\wS)$ and $H(\wM)=F_{\tM}(\wM+\wS)$.
 
 For a distribution that is flat, $p(\wM)\simeq p_0$, over the range where $F_{\tM}$ is appreciable (Appendix~C~6), Eqs.~(C60)--(C63) follow by the same change of variables:
