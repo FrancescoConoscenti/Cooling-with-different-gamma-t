@@ -94,30 +94,8 @@ As in Eq.~(C37), $\Gamma_\nu$ and $\Gamma_\mu$ are values of one function: in th
 where the same expression in the pair block, with $|{\uparrow_{\mathrm M}\downarrow_{\mathrm S}}\rangle\to|{\uparrow_{\mathrm M}\uparrow_{\mathrm S}}\rangle$ and $|{\downarrow_{\mathrm M}\uparrow_{\mathrm S}}\rangle\to|{\downarrow_{\mathrm M}\downarrow_{\mathrm S}}\rangle$, gives the identical function.
 For a rectangular pulse this is Eq.~(C37). For the pulse~\eqref{eq:pulse} it has no closed form. $F_{\tM}$ is even in $x$: conjugation with $\sigma_x$ maps $x\to-x$ and exchanges the off-diagonal elements of an SU(2) matrix, which have equal modulus. Equations~(C38)--(C39) therefore hold unchanged, $C(\wM)=F_{\tM}(\wM-\wS)$ and $H(\wM)=F_{\tM}(\wM+\wS)$.
 
-For a distribution that is flat, $p(\wM)\simeq p_0$, over the range where $F_{\tM}$ is appreciable (Appendix~C~6), Eqs.~(C60)--(C63) follow by the same change of variables:
-\begin{equation}
-  C\simeq p_0\,[2I-T],\qquad H\simeq p_0\,T,\qquad
-  \Esi=\wS\frac{H}{C+H}\simeq\wS\frac{T}{2I},
-\end{equation}
-which is Eq.~\eqref{eq:E-general}, with $I$ and $T$ defined as in Eqs.~(C58)--(C59). The cooling integral $2I=\int_{-\infty}^{\infty}F_{\tM}\,dx$ is the full resonance area. The heating integral $T$ is the far tail beyond $\wS$. The remaining task is to evaluate these two integrals for the pulse~\eqref{eq:pulse}.
-
-$F_{\tM}(x)$ depends on $x$ and $\gpk$ only through $x\tM$ and the dimensionless peak area
-\begin{equation}
-  \xi\equiv\gpk\tM .
-\end{equation}
-Hence
-\begin{equation}
-  2I=\frac{G(\xi)}{\tM},\qquad G(\xi)\equiv\int_{-\infty}^{\infty}d(x\tM)\,F_{\tM}(x) .
-  \label{eq:G-def}
-\end{equation}
-For the rectangular pulse Eq.~(C68) gives $G_{\mathrm{rect}}(\xi)=\tfrac{\pi}{2}\xi\,\mathcal J(\xi)$ with $\mathcal J(\xi)=\int_0^\xi J_0(u)\,du$.
-
-The two integrals sit in different parameter regimes. $T$ involves only $|x|\ge\wS\gg\gpk$, where the coupling is a weak perturbation of the bare splitting at every instant. $2I$ is dominated by $|x|\lesssim\max(\gpk,\tM^{-1})$, where the dynamics is non-perturbative once $\xi\gtrsim1$. They are therefore evaluated by different methods.
-
-\section{Heating tail}
-
-\paragraph{First-order amplitude.}
-The amplitudes~\eqref{eq:amplitudes} have no closed form for the pulse~\eqref{eq:pulse}, but in the tail they can be expanded in $\gamma$, as in Eqs.~(C26)--(C28). Consider the exchange block with general detuning $x$, as in Eq.~\eqref{eq:F-def}; the pair block is identical with $|{\uparrow_{\mathrm M}\downarrow_{\mathrm S}}\rangle\to|{\uparrow_{\mathrm M}\uparrow_{\mathrm S}}\rangle$, $|{\downarrow_{\mathrm M}\uparrow_{\mathrm S}}\rangle\to|{\downarrow_{\mathrm M}\downarrow_{\mathrm S}}\rangle$ and $x=\delta_\mu$.
+\paragraph{First-order transition probability.}
+The amplitudes~\eqref{eq:amplitudes} have no closed form for the pulse~\eqref{eq:pulse}, but they can be expanded in $\gamma$, as in Eqs.~(C26)--(C28). The expansion holds at any detuning and for both blocks, so it applies to cooling and heating alike. Consider the exchange block with general detuning $x$, as in Eq.~\eqref{eq:F-def}; the pair block is identical with $|{\uparrow_{\mathrm M}\downarrow_{\mathrm S}}\rangle\to|{\uparrow_{\mathrm M}\uparrow_{\mathrm S}}\rangle$, $|{\downarrow_{\mathrm M}\uparrow_{\mathrm S}}\rangle\to|{\downarrow_{\mathrm M}\downarrow_{\mathrm S}}\rangle$ and $x=\delta_\mu$.
 
 \emph{Step 1: split the block Hamiltonian.} Write $H(t)=H_0+V(t)$ with the bare part $H_0=\tfrac{x}{2}\sigma_z$ and the coupling $V(t)=\tfrac{\gamma(t)}{2}\sigma_x=\tfrac{\gamma(t)}{2}(\sigma_++\sigma_-)$, where, in the block basis,
 \begin{equation}
@@ -158,6 +136,34 @@ up to the irrelevant phase $e^{-ix\tM/2}$. The transition amplitude is thus, to 
 \end{equation}
 Through Eq.~\eqref{eq:F-def}, the transition probabilities of the two blocks are then $\Gamma_\nu\simeq F^{(1)}_{\tM}(\delta_\nu)$ and $\Gamma_\mu\simeq F^{(1)}_{\tM}(\delta_\mu)$, to first order in $\gamma$. Equation~\eqref{eq:P1} is the rectangular first-order result $\gamma^2\sin^2(x\tM/2)/x^2$ (the small-$\gamma$ limit of Eq.~(C37)) multiplied by a filter, with $\gamma\to\gpk/2$. Two checks: at $x=0$, $F^{(1)}_{\tM}=\gpk^2\tM^2/16=(A/2)^2$ with the pulse area $A=\int\gamma\,dt=\gpk\tM/2$, the small-angle limit of the exact resonant result $\sin^2(A/2)$; and the apparent pole at $x=\Omega$ is cancelled by the zero of $\sin^2(x\tM/2)$. For $x\gg\Omega$ the filter is $(\Omega/x)^4$, so the spectral tail falls off as $x^{-6}$ instead of $x^{-2}$. The reason is the standard one for Fourier tails: $\gamma$ and $\dot\gamma$ vanish at both ends of the pulse, and the first derivative that jumps there is $\ddot\gamma(0)=\ddot\gamma(\tM)=2\pi^2\gpk/\tM^2$. Each integration by parts gives one power of $1/x$, so the amplitude is $\propto\ddot\gamma/x^3$. For the rectangular pulse $\gamma$ itself jumps and the amplitude is $\propto\gamma/x$.
 
+\emph{Validity.} First order requires $|c^{(1)}(x)|\ll1$, and here cooling and heating differ. In the pair (heating) block the detuning is $\delta_\mu=\wM+\wS\ge\wS$, so $|c^{(1)}|\lesssim\gpk/\wS$, and much less in the tail: Eq.~\eqref{eq:P1} holds whenever $\gpk\ll\wS$, even for strong pulses (Sec.~\ref{sec:heating}). In the exchange (cooling) block the detuning $\delta_\nu=\wM-\wS$ passes through zero, where $c^{(1)}(0)=-\tfrac{i}{2}\int\gamma\,dt=-\tfrac{i}{4}\xi$ with $\xi=\gpk\tM$, Eq.~\eqref{eq:xi}. First order therefore describes the cooling resonance only for weak pulses, $\xi\ll1$; for $\xi\gtrsim1$ the exact resonant probability $\sin^2(\xi/4)$ saturates while $(\xi/4)^2$ grows, and Sec.~\ref{sec:cooling} treats this regime differently. This matches the condition $\gamma t\ll1$ stated after Eq.~(C32) for the rectangular pulse.
+
+For a distribution that is flat, $p(\wM)\simeq p_0$, over the range where $F_{\tM}$ is appreciable (Appendix~C~6), Eqs.~(C60)--(C63) follow by the same change of variables:
+\begin{equation}
+  C\simeq p_0\,[2I-T],\qquad H\simeq p_0\,T,\qquad
+  \Esi=\wS\frac{H}{C+H}\simeq\wS\frac{T}{2I},
+\end{equation}
+which is Eq.~\eqref{eq:E-general}, with $I$ and $T$ defined as in Eqs.~(C58)--(C59). The cooling integral $2I=\int_{-\infty}^{\infty}F_{\tM}\,dx$ is the full resonance area. The heating integral $T$ is the far tail beyond $\wS$. The remaining task is to evaluate these two integrals for the pulse~\eqref{eq:pulse}.
+
+$F_{\tM}(x)$ depends on $x$ and $\gpk$ only through $x\tM$ and the dimensionless peak area
+\begin{equation}
+  \xi\equiv\gpk\tM .
+  \label{eq:xi}
+\end{equation}
+Hence
+\begin{equation}
+  2I=\frac{G(\xi)}{\tM},\qquad G(\xi)\equiv\int_{-\infty}^{\infty}d(x\tM)\,F_{\tM}(x) .
+  \label{eq:G-def}
+\end{equation}
+For the rectangular pulse Eq.~(C68) gives $G_{\mathrm{rect}}(\xi)=\tfrac{\pi}{2}\xi\,\mathcal J(\xi)$ with $\mathcal J(\xi)=\int_0^\xi J_0(u)\,du$.
+
+The two integrals sit in different parameter regimes. $T$ involves only $|x|\ge\wS\gg\gpk$, where the coupling is a weak perturbation of the bare splitting at every instant. $2I$ is dominated by $|x|\lesssim\max(\gpk,\tM^{-1})$, where the dynamics is non-perturbative once $\xi\gtrsim1$. They are therefore evaluated by different methods.
+
+\section{Heating tail}
+\label{sec:heating}
+
+The heating integral $T=\int_{\wS}^\infty F_{\tM}(x)\,dx$ collects the pair-block probabilities $\Gamma_\mu=F_{\tM}(\delta_\mu)$ at $\delta_\mu=\wM+\wS\ge\wS$. In this range the first-order result~\eqref{eq:P1} applies.
+
 \paragraph{Validity beyond first order.}
 The following argument is not in Ref.~\cite{Langbehn}. Equation~\eqref{eq:P1} gives the tail correctly even for a strong pulse, $\xi\gg1$, provided $\gpk\ll\wS$. In the adiabatic basis of Eq.~\eqref{eq:block}, the transition amplitude is $\int dt\,\tfrac{\dot\theta}{2}e^{i\Phi(t)}$, with mixing angle $\theta=\arctan(\gamma/x)$ and adiabatic phase $\Phi(t)=\int_0^t\sqrt{x^2+\gamma^2}\,dt'$. The integrand is analytic inside $(0,\tM)$, so for $x\tM\gg1$ its asymptotics comes from the two endpoints. There $\gamma=\dot\gamma=0$, so the leading endpoint terms coincide with those of Eq.~\eqref{eq:P1}, up to corrections of relative order $\gpk^2/x^2$. The one $\gpk$-dependent change that is not small is the relative phase of the two endpoint contributions: $x\tM$ in $\sin^2(x\tM/2)$ becomes $\Phi(\tM)\simeq x\tM+3\gpk^2\tM/(16x)$. This shifts the oscillations but not the envelope. Numerically, integrating the exact $F_{\tM}$ over $x\ge\wS$ reproduces the integral of Eq.~\eqref{eq:P1} within 1--2\% for $\gpk\le0.3\wS$, $\xi\le9$, and $\wS\tM\ge20$.
 
@@ -180,9 +186,10 @@ The heating integrand $F_{\tM}(\wM+\wS)$ is largest at the smallest meter splitt
 For example, a uniform distribution on $[0.1\wS,3\wS]$, as in Fig.~2 of Ref.~\cite{Langbehn}, reduces $H$ by a factor $1.1^{-5}\approx0.62$ compared with a distribution extending to zero.
 
 \section{Cooling area}
+\label{sec:cooling}
 
 \paragraph{Weak pulses, $\xi\ll1$.}
-Here $F_{\tM}\le(A/2)^2\ll1$ at every $x$, and first order holds everywhere. Parseval's theorem, $\int dx\,|\int dt\,f(t)e^{ix t}|^2=2\pi\int dt\,|f|^2$, gives a result valid for any pulse shape,
+Here $F_{\tM}\le(A/2)^2\ll1$ at every $x$, and the first-order result~\eqref{eq:P1} holds everywhere, including the cooling resonance. Parseval's theorem, $\int dx\,|\int dt\,f(t)e^{ix t}|^2=2\pi\int dt\,|f|^2$, gives a result valid for any pulse shape,
 \begin{equation}
   2I\simeq\frac{\pi}{2}\int_0^{\tM}dt\,\gamma(t)^2 .
   \label{eq:parseval}
