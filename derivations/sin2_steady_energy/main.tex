@@ -66,7 +66,7 @@ The only change is in the block propagator. For a time-dependent coupling it is 
   U_\lambda(t)=\Oexp\!\Big[-i\int_0^{t}dt'\,H_\lambda(t')\Big],
   \label{eq:U}
 \end{equation}
-where $\Oexp$ orders later times to the left. It is no longer given by Eq.~(C11), which relies on $H_\lambda^2\propto\mathbb 1$ being time independent. For $\delta_\lambda\neq0$, $[H_\lambda(t),H_\lambda(t')]\neq0$, and no closed form exists for the pulse~\eqref{eq:pulse}. For constant $\gamma$ the ordering is irrelevant and Eq.~\eqref{eq:U} reduces to Eq.~(C11).
+where $\Oexp$ orders later times to the left. It is no longer given by Eq.~(C11), which relies on $H_\lambda^2\propto\mathbb{I}$ being time independent. For $\delta_\lambda\neq0$, $[H_\lambda(t),H_\lambda(t')]\neq0$, and no closed form exists for the pulse~\eqref{eq:pulse}. For constant $\gamma$ the ordering is irrelevant and Eq.~\eqref{eq:U} reduces to Eq.~(C11).
 
 Following Eqs.~(C12)--(C18), define in each block the no-transition and transition amplitudes, starting from the state with the meter in its ground state,
 \begin{equation}
@@ -115,7 +115,12 @@ because $\sigma_+$ raises the $H_0$ energy by $x$. Since $e^{-iH_0t}$ is diagona
 \end{equation}
 The phases drop out of $|c|^2$ and $|a|^2$.
 
-\emph{Step 3: first-order Dyson expansion.} With $U_I(t)=\mathbb 1-i\int_0^t ds\,H_I(s)+O(\gamma^2)$ and Eq.~\eqref{eq:HI}, only the $\sigma_+$ term connects the initial to the final state:
+\emph{Step 3: first-order Dyson expansion.} $U_I$ obeys $i\partial_tU_I=H_I(t)U_I$ with $U_I(0)=\mathbb{I}$. Integrating gives the exact equation $U_I(t)=\mathbb{I}-i\int_0^t ds\,H_I(s)U_I(s)$, and iterating it gives the Dyson series
+\begin{equation}
+  U_I(t)=\mathbb{I}-i\int_0^t dt_1\,H_I(t_1)+(-i)^2\!\int_0^t\!dt_1\!\int_0^{t_1}\!dt_2\,H_I(t_1)H_I(t_2)+\dots,
+  \label{eq:dyson}
+\end{equation}
+whose sum is the time-ordered exponential $\Oexp[-i\int_0^tH_I]$; for commuting $H_I$ it is the Taylor series of an ordinary exponential. Keeping the first two terms, as in Eq.~(C26), replaces the exponential by $\mathbb{I}-i\int H_I$, which is accurate when the transition amplitude is small (see \emph{Validity} below). Inserting this into $c=e^{-ix\tM/2}\langle{\uparrow_{\mathrm M}\downarrow_{\mathrm S}}|U_I|{\downarrow_{\mathrm M}\uparrow_{\mathrm S}}\rangle$, the identity term vanishes by orthogonality, and with Eq.~\eqref{eq:HI} only the $\sigma_+$ term connects $|{\downarrow_{\mathrm M}\uparrow_{\mathrm S}}\rangle$ to $|{\uparrow_{\mathrm M}\downarrow_{\mathrm S}}\rangle$, with $\langle{\uparrow_{\mathrm M}\downarrow_{\mathrm S}}|\sigma_+|{\downarrow_{\mathrm M}\uparrow_{\mathrm S}}\rangle=1$:
 \begin{equation}
   c^{(1)}(x)=-i\int_0^{\tM}dt\,\langle{\uparrow_{\mathrm M}\downarrow_{\mathrm S}}|H_I(t)|{\downarrow_{\mathrm M}\uparrow_{\mathrm S}}\rangle
   =-\frac{i}{2}\int_0^{\tM}dt\,\gamma(t)\,e^{ixt},
