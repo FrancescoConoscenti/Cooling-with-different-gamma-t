@@ -148,7 +148,7 @@ up to the irrelevant phase $e^{-ix\tM/2}$. The transition amplitude is thus, to 
 \end{equation}
 Through Eq.~\eqref{eq:F-def}, the transition probabilities of the two blocks are then $\Gamma_\nu\simeq F^{(1)}_{\tM}(\delta_\nu)$ and $\Gamma_\mu\simeq F^{(1)}_{\tM}(\delta_\mu)$, to first order in $\gamma$. Equation~\eqref{eq:P1} is the rectangular first-order result $\gamma^2\sin^2(x\tM/2)/x^2$ (the small-$\gamma$ limit of Eq.~(C37)) multiplied by a filter, with $\gamma\to\gpk/2$. Two checks: at $x=0$, $F^{(1)}_{\tM}=\gpk^2\tM^2/16=(A/2)^2$ with the pulse area $A=\int\gamma\,dt=\gpk\tM/2$, the small-angle limit of the exact resonant result $\sin^2(A/2)$; and the apparent pole at $x=\Omega$ is cancelled by the zero of $\sin^2(x\tM/2)$. For $x\gg\Omega$ the filter is $(\Omega/x)^4$, so the spectral tail falls off as $x^{-6}$ instead of $x^{-2}$. The reason is the standard one for Fourier tails: $\gamma$ and $\dot\gamma$ vanish at both ends of the pulse, and the first derivative that jumps there is $\ddot\gamma(0)=\ddot\gamma(\tM)=2\pi^2\gpk/\tM^2$. Each integration by parts gives one power of $1/x$, so the amplitude is $\propto\ddot\gamma/x^3$. For the rectangular pulse $\gamma$ itself jumps and the amplitude is $\propto\gamma/x$.
 
-\emph{Validity.} First order requires $|c^{(1)}(x)|\ll1$, and here cooling and heating differ. In the pair (heating) block the detuning is $\delta_\mu=\wM+\wS\ge\wS$, so $|c^{(1)}|\lesssim\gpk/\wS$, and much less in the tail: Eq.~\eqref{eq:P1} holds whenever $\gpk\ll\wS$, even for strong pulses (Sec.~\ref{sec:heating}). In the exchange (cooling) block the detuning $\delta_\nu=\wM-\wS$ passes through zero, where $c^{(1)}(0)=-\tfrac{i}{2}\int\gamma\,dt=-\tfrac{i}{4}\xi$, with $\xi$ from Eq.~\eqref{eq:xi}. First order therefore describes the cooling resonance only for weak pulses, $\xi\ll1$; for $\xi\gtrsim1$ the exact resonant probability $\sin^2(\xi/4)$ saturates while $(\xi/4)^2$ grows, and Sec.~\ref{sec:cooling} treats this regime differently. This matches the condition $\gamma t\ll1$ stated after Eq.~(C32) for the rectangular pulse.
+\emph{Validity.} First order requires $|c^{(1)}(x)|\ll1$, and here cooling and heating differ. In the pair (heating) block the detuning is $\delta_\mu=\wM+\wS\ge\wS$, so $|c^{(1)}|\lesssim\gpk/\wS$, and much less in the tail: Eq.~\eqref{eq:P1} holds whenever $\gpk\ll\wS$, even for strong pulses (Sec.~\ref{sec:heating-strong}). In the exchange (cooling) block the detuning $\delta_\nu=\wM-\wS$ passes through zero, where $c^{(1)}(0)=-\tfrac{i}{2}\int\gamma\,dt=-\tfrac{i}{4}\xi$, with $\xi$ from Eq.~\eqref{eq:xi}. First order therefore describes the cooling resonance only for weak pulses, $\xi\ll1$; for $\xi\gtrsim1$ the exact resonant probability $\sin^2(\xi/4)$ saturates while $(\xi/4)^2$ grows, and Sec.~\ref{sec:cooling} treats this regime differently. This matches the condition $\gamma t\ll1$ stated after Eq.~(C32) for the rectangular pulse.
 
 For a distribution that is flat, $p(\wM)\simeq p_0$, over the range where $F_{\tM}$ is appreciable (Appendix~C~6), Eqs.~(C60)--(C63) follow by the same change of variables:
 \begin{equation}
@@ -164,24 +164,25 @@ $F_{\tM}(x)$ depends on $x$ and $\gpk$ only through $x\tM$ and the peak area $\x
 \end{equation}
 For the rectangular pulse Eq.~(C68) gives $G_{\mathrm{rect}}(\xi)=\tfrac{\pi}{2}\xi\,\mathcal J(\xi)$ with $\mathcal J(\xi)=\int_0^\xi J_0(u)\,du$.
 
-The two integrals sit in different parameter regimes. $T$ involves only $|x|\ge\wS\gg\gpk$, where the coupling is a weak perturbation of the bare splitting at every instant. $2I$ is dominated by $|x|\lesssim\max(\gpk,\tM^{-1})$, where the dynamics is non-perturbative once $\xi\gtrsim1$. They are therefore evaluated by different methods.
+The two integrals sit in different parameter regimes. $T$ involves only $|x|\ge\wS\gg\gpk$, where the coupling is a weak perturbation of the bare splitting at every instant. $2I$ is dominated by $|x|\lesssim\max(\gpk,\tM^{-1})$, where the dynamics is non-perturbative once $\xi\gtrsim1$. Section~\ref{sec:weak} treats weak pulses, $\xi\ll1$, where first order gives both integrals; Sec.~\ref{sec:strong} treats strong pulses, $\xi\gg\pi$, where the heating tail is still first order but the cooling area requires the adiabatic analysis. Section~\ref{sec:all} combines them for arbitrary $\xi$.
 
-\section{Heating tail}
+\section{Weak pulses, $\xi\ll1$}
+\label{sec:weak}
+
+For $\xi\ll1$ the first-order result~\eqref{eq:P1} holds at every detuning and for both blocks (see \emph{Validity} in Sec.~2). Both integrals in Eq.~\eqref{eq:E-general} then follow from $F^{(1)}_{\tM}$ in closed form.
+
+\subsection{Heating tail}
 \label{sec:heating}
 
-The heating integral $T=\int_{\wS}^\infty F_{\tM}(x)\,dx$ collects the pair-block probabilities $\Gamma_\mu=F_{\tM}(\delta_\mu)$ at $\delta_\mu=\wM+\wS\ge\wS$. In this range the first-order result~\eqref{eq:P1} applies.
+The heating integral $T=\int_{\wS}^\infty F_{\tM}(x)\,dx$ collects the pair-block probabilities $\Gamma_\mu=F_{\tM}(\delta_\mu)$ at $\delta_\mu=\wM+\wS\ge\wS$.
 
-\paragraph{Validity beyond first order.}
-The following argument is not in Ref.~\cite{Langbehn}. Equation~\eqref{eq:P1} gives the tail correctly even for a strong pulse, $\xi\gg1$, provided $\gpk\ll\wS$. In the adiabatic basis of Eq.~\eqref{eq:block}, the transition amplitude is $\int dt\,\tfrac{\dot\theta}{2}e^{i\Phi(t)}$, with mixing angle $\theta=\arctan(\gamma/x)$ and adiabatic phase $\Phi(t)=\int_0^t\sqrt{x^2+\gamma^2}\,dt'$. The integrand is analytic inside $(0,\tM)$, so for $x\tM\gg1$ its asymptotics comes from the two endpoints. There $\gamma=\dot\gamma=0$, so the leading endpoint terms coincide with those of Eq.~\eqref{eq:P1}, up to corrections of relative order $\gpk^2/x^2$. The one $\gpk$-dependent change that is not small is the relative phase of the two endpoint contributions: $x\tM$ in $\sin^2(x\tM/2)$ becomes $\Phi(\tM)\simeq x\tM+3\gpk^2\tM/(16x)$. This shifts the oscillations but not the envelope. Numerically, integrating the exact $F_{\tM}$ over $x\ge\wS$ reproduces the integral of Eq.~\eqref{eq:P1} within 1--2\% for $\gpk\le0.3\wS$, $\xi\le9$, and $\wS\tM\ge20$.
-
-\paragraph{Tail integral.}
 For $\wS\tM\gg2\pi$, expand $\Omega^4/(\Omega^2-x^2)^2=(\Omega/x)^4[1+O(\Omega^2/x^2)]$, write $\sin^2=\tfrac12(1-\cos x\tM)$, and integrate the oscillating part by parts, $\int_{\wS}^\infty dx\cos(x\tM)x^{-6}=-\sin(\wS\tM)/(\tM\wS^6)+O(\tM^{-2})$:
 \begin{equation}
   T\simeq\frac{2\pi^4}{5}\,\frac{\gpk^2}{\wS^5\tM^4}\left[1+\frac{5\sin\Phi_{\mathrm S}}{\wS\tM}+O\!\left(\frac{1}{(\wS\tM)^{2}},\frac{\gpk^2}{\ws^2}\right)\right],
   \qquad \Phi_{\mathrm S}=\wS\tM+\frac{3\gpk^2\tM}{16\wS}.
   \label{eq:T}
 \end{equation}
-The oscillating correction is not negligible at moderate $\wS\tM$ (about 25\% at $\wS\tM=20$). For quantitative work, Eq.~\eqref{eq:P1} should be integrated numerically. For comparison, Eq.~(C74) gives $T_{\mathrm{rect}}\simeq\gamma^2/(2\wS)$, independent of $\tM$. At the same peak coupling, the ratio is $T/T_{\mathrm{rect}}\simeq\tfrac{4\pi^4}{5}(\wS\tM)^{-4}$.
+For weak pulses $\Phi_{\mathrm S}\simeq\wS\tM$; the $\gpk^2$ shift of the phase matters only for strong pulses, Sec.~\ref{sec:heating-strong}. The oscillating correction is not negligible at moderate $\wS\tM$ (about 25\% at $\wS\tM=20$). For quantitative work, Eq.~\eqref{eq:P1} should be integrated numerically. For comparison, Eq.~(C74) gives $T_{\mathrm{rect}}\simeq\gamma^2/(2\wS)$, independent of $\tM$. At the same peak coupling, the ratio is $T/T_{\mathrm{rect}}\simeq\tfrac{4\pi^4}{5}(\wS\tM)^{-4}$.
 
 Physically, the off-resonant pair excitation is virtual. Its amplitude during the pulse is of order $\gamma/\delta_\mu$, the bound (C34), and a smooth switch-off returns it adiabatically. Only the non-adiabatic remainder from the finite switching rate survives, and that remainder is the $x^{-3}$ tail.
 
@@ -192,10 +193,8 @@ The heating integrand $F_{\tM}(\wM+\wS)$ is largest at the smallest meter splitt
 \end{equation}
 For example, a uniform distribution on $[0.1\wS,3\wS]$, as in Fig.~2 of Ref.~\cite{Langbehn}, reduces $H$ by a factor $1.1^{-5}\approx0.62$ compared with a distribution extending to zero.
 
-\section{Cooling area}
-\label{sec:cooling}
+\subsection{Cooling area}
 
-\paragraph{Weak pulses, $\xi\ll1$.}
 Here $F_{\tM}\le(A/2)^2\ll1$ at every $x$, and the first-order result~\eqref{eq:P1} holds everywhere, including the cooling resonance. Parseval's theorem, $\int dx\,|\int dt\,f(t)e^{ix t}|^2=2\pi\int dt\,|f|^2$, gives a result valid for any pulse shape,
 \begin{equation}
   2I\simeq\frac{\pi}{2}\int_0^{\tM}dt\,\gamma(t)^2 .
@@ -208,7 +207,26 @@ For the rectangular pulse this is $\tfrac{\pi}{2}\gamma^2\tM$, the small-$\xi$ l
 \end{equation}
 In this regime the cooling rate is set by $\int\gamma^2dt$, not by the pulse area. At equal area the $\sin^2$ pulse therefore has a 1.5 times larger cooling area than the rectangular one.
 
-\paragraph{Strong pulses, $\xi\gg\pi$: adiabatic return.}
+\subsection{Steady-state energy}
+
+Inserting Eqs.~\eqref{eq:G-small} and~\eqref{eq:T} into $\Esi\simeq\wS\,\tM T/G$, Eqs.~\eqref{eq:E-general} and~\eqref{eq:G-def}, gives
+\begin{equation}
+  \frac{\Esi}{\wS}\simeq\frac{32\pi^3}{15}\,\frac{1}{(\wS\tM)^5}\left[1+\frac{5\sin(\wS\tM)}{\wS\tM}\right],\qquad \xi\ll1 .
+  \label{eq:E-weak}
+\end{equation}
+The coupling drops out, since both $T$ and $I$ are proportional to $\gpk^2$. The same happens for the rectangular pulse, where Eq.~(20) gives $\Esi\simeq1/(\pi\tM)$; the $\sin^2$ pulse replaces $\tM^{-1}$ by $\tM^{-5}$. The regime requires $\gpk\ll\tM^{-1}\ll\wS/2\pi$.
+
+\section{Strong pulses, $\xi\gg\pi$}
+\label{sec:strong}
+
+\subsection{Heating tail}
+\label{sec:heating-strong}
+
+For $\xi\gtrsim1$ first order fails at the cooling resonance, but not in the heating tail, where the detuning stays large. The following argument, not in Ref.~\cite{Langbehn}, shows that Eq.~\eqref{eq:P1} still gives the tail, provided $\gpk\ll\wS$. In the adiabatic basis of Eq.~\eqref{eq:block}, the transition amplitude is $\int dt\,\tfrac{\dot\theta}{2}e^{i\Phi(t)}$, with mixing angle $\theta=\arctan(\gamma/x)$ and adiabatic phase $\Phi(t)=\int_0^t\sqrt{x^2+\gamma^2}\,dt'$. The integrand is analytic inside $(0,\tM)$, so for $x\tM\gg1$ its asymptotics comes from the two endpoints. There $\gamma=\dot\gamma=0$, so the leading endpoint terms coincide with those of Eq.~\eqref{eq:P1}, up to corrections of relative order $\gpk^2/x^2$. The one $\gpk$-dependent change that is not small is the relative phase of the two endpoint contributions: $x\tM$ in $\sin^2(x\tM/2)$ becomes $\Phi(\tM)\simeq x\tM+3\gpk^2\tM/(16x)$. This shifts the oscillations but not the envelope. Numerically, integrating the exact $F_{\tM}$ over $x\ge\wS$ reproduces the integral of Eq.~\eqref{eq:P1} within 1--2\% for $\gpk\le0.3\wS$, $\xi\le9$, and $\wS\tM\ge20$. Equation~\eqref{eq:T} for $T$ therefore holds for strong pulses as well, with the phase $\Phi_{\mathrm S}$ including its $\gpk^2$ shift, and so does the formula for $H$ with a non-flat distribution.
+
+\subsection{Cooling area: adiabatic return}
+\label{sec:cooling}
+
 This part is not in Ref.~\cite{Langbehn}. In the frame of Eq.~\eqref{eq:block} the mixing angle $\theta(t)=\arctan(\gamma(t)/x)$ starts at $0$, grows, and returns to $0$ at $t=\tM$. If the pulse is slow, the state follows the instantaneous eigenstate and ends in the initial bare state. No population is transferred, even though $\gamma\gg|x|$ in the middle of the pulse. For the rectangular pulse the sudden switch-on projects the bare state onto both eigenstates, which gives the Rabi probability $\gamma^2/(\gamma^2+x^2)$, averaging to Eq.~(C49), over a window $|x|\lesssim\gamma$. This is why $G_{\mathrm{rect}}$ grows linearly in $\xi$.
 
 For the smooth pulse, non-adiabatic transitions occur only near the two ends, where $\gamma$ is small. Near $t=0$, $\gamma\simeq a t^2$ with $a=\pi^2\gpk/\tM^2$. The coupling reaches $|x|$ at $t_*=\sqrt{|x|/a}$, and the switch-on is adiabatic if $|x|t_*\gg1$, that is, if
@@ -242,7 +260,17 @@ Two features differ from the rectangular pulse. First, the cooling area grows on
   \label{fig:G}
 \end{figure}
 
-\section{Steady-state energy}
+\subsection{Steady-state energy}
+
+Inserting Eqs.~\eqref{eq:G-large} and~\eqref{eq:T} into $\Esi\simeq\wS\,\tM T/G$ gives
+\begin{equation}
+  \frac{\Esi}{\wS}\simeq\frac{2\pi^{10/3}}{5\kappa}\,\frac{(\gpk/\wS)^{5/3}}{(\wS\tM)^{10/3}}\,\frac{1}{1+R\cos(\xi/2-\varphi)}\left[1+\frac{5\sin\Phi_{\mathrm S}}{\wS\tM}\right],\qquad \xi\gg\pi ,
+  \label{eq:E-strong}
+\end{equation}
+with prefactor $2\pi^{10/3}/(5\kappa)\approx13.2$. Unlike Eq.~\eqref{eq:E-weak}, the energy now depends on $\gpk$, but there is no floor: it keeps decreasing with $\tM$, whereas for the rectangular pulse it saturates at $\gamma/\pi$.
+
+\section{Steady-state energy for all $\xi$}
+\label{sec:all}
 
 Inserting Eqs.~\eqref{eq:G-def} and~\eqref{eq:T} into Eq.~\eqref{eq:E-general} gives
 \begin{equation}
@@ -250,7 +278,7 @@ Inserting Eqs.~\eqref{eq:G-def} and~\eqref{eq:T} into Eq.~\eqref{eq:E-general} g
   \simeq\frac{2\pi^4}{5}\,\frac{(\gpk/\wS)^2}{(\wS\tM)^3\,G(\gpk\tM)}\left[1+\frac{5\sin\Phi_{\mathrm S}}{\wS\tM}\right].
   \label{eq:E-final}
 \end{equation}
-This is the analogue of Eq.~(20). The universal function $G$ replaces $\tfrac{\pi}{2}\xi\mathcal J(\xi)$, and the tail $T\propto\gpk^2\tM^{-4}$ replaces $\gamma^2/(2\wS)$. With Eqs.~\eqref{eq:G-small} and~\eqref{eq:G-large}, this gives the two limits quoted in Eq.~\eqref{eq:E-limits}. The numerical prefactors are $32\pi^3/15\approx66.1$ and $2\pi^{10/3}/(5\kappa)\approx13.2$.
+This is the analogue of Eq.~(20), valid for any $\xi$ as long as $\gpk\ll\wS$ and $\wS\tM\gg2\pi$. The universal function $G$ replaces $\tfrac{\pi}{2}\xi\mathcal J(\xi)$, and the tail $T\propto\gpk^2\tM^{-4}$ replaces $\gamma^2/(2\wS)$. Its weak- and strong-pulse limits are Eqs.~\eqref{eq:E-weak} and~\eqref{eq:E-strong}, quoted together in Eq.~\eqref{eq:E-limits}; between them, for $\xi\sim1$--$10$, $G$ is known only numerically (Fig.~\ref{fig:G}).
 
 \paragraph{Comparison with Eq.~(20).}
 For the rectangular pulse $\Esi\simeq\gamma/[\pi\mathcal J(\gamma\tM)]$, which is $1/(\pi\tM)$ for $\gamma\tM\ll1$ and saturates at $\gamma/\pi$ for $\gamma\tM\gg1$. For the $\sin^2$ pulse with $\xi\ll1$, the energy is again independent of $\gpk$, as in the rectangular case, but falls off as $\tM^{-5}$ instead of $\tM^{-1}$. The ratio of the two is $\tfrac{32\pi^4}{15}(\wS\tM)^{-4}$, about $10^{-3}$ at $\wS\tM=20$. For $\xi\gg\pi$ there is no floor at $\gpk/\pi$. The energy keeps decreasing as $\tM^{-10/3}$, because both $T$ and $I$ decrease with $\tM$ but $T$ decreases faster. The coupling strength no longer sets a cooling limit for a single qubit. Within the conditions below, the residual energy is set by the switching rate $2\pi/\tM$ relative to the gap.
