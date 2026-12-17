@@ -117,18 +117,46 @@ The two integrals sit in different parameter regimes. $T$ involves only $|x|\ge\
 \section{Heating tail}
 
 \paragraph{First-order amplitude.}
-To first order in $\gamma$, as in Eq.~(C26), the transition amplitude in the interaction picture is $c^{(1)}(x)=-\tfrac{i}{2}\int_0^{\tM}dt\,\gamma(t)e^{ix t}$. For the pulse~\eqref{eq:pulse}, write $\sin^2(\pi t/\tM)=\tfrac12[1-\cos\Omega t]$ with $\Omega\equiv2\pi/\tM$, and use $e^{i\Omega\tM}=1$:
+The amplitudes~\eqref{eq:amplitudes} have no closed form for the pulse~\eqref{eq:pulse}, but in the tail they can be expanded in $\gamma$, as in Eqs.~(C26)--(C28). Consider the exchange block with general detuning $x$, as in Eq.~\eqref{eq:F-def}; the pair block is identical with $|{\uparrow_{\mathrm M}\downarrow_{\mathrm S}}\rangle\to|{\uparrow_{\mathrm M}\uparrow_{\mathrm S}}\rangle$, $|{\downarrow_{\mathrm M}\uparrow_{\mathrm S}}\rangle\to|{\downarrow_{\mathrm M}\downarrow_{\mathrm S}}\rangle$ and $x=\delta_\mu$.
+
+\emph{Step 1: split the block Hamiltonian.} Write $H(t)=H_0+V(t)$ with the bare part $H_0=\tfrac{x}{2}\sigma_z$ and the coupling $V(t)=\tfrac{\gamma(t)}{2}\sigma_x=\tfrac{\gamma(t)}{2}(\sigma_++\sigma_-)$, where, in the block basis,
+\begin{equation}
+  \sigma_+=|{\uparrow_{\mathrm M}\downarrow_{\mathrm S}}\rangle\langle{\downarrow_{\mathrm M}\uparrow_{\mathrm S}}|,\qquad \sigma_-=\sigma_+^\dagger .
+\end{equation}
+$\sigma_+$ takes the block from the state with the meter in its ground state to the state with the meter excited.
+
+\emph{Step 2: interaction picture.} Write the propagator as $U(t)=e^{-iH_0t}\,U_I(t)$. Then $U_I$ evolves with
+\begin{equation}
+  H_I(t)=e^{iH_0t}\,V(t)\,e^{-iH_0t}=\frac{\gamma(t)}{2}\left(\sigma_+e^{ixt}+\sigma_-e^{-ixt}\right),
+  \label{eq:HI}
+\end{equation}
+because $\sigma_+$ raises the $H_0$ energy by $x$. Since $e^{-iH_0t}$ is diagonal in the block basis, it only multiplies each matrix element by a phase:
+\begin{equation}
+  c(t)=e^{-ixt/2}\,\langle{\uparrow_{\mathrm M}\downarrow_{\mathrm S}}|U_I(t)|{\downarrow_{\mathrm M}\uparrow_{\mathrm S}}\rangle,\qquad
+  a(t)=e^{+ixt/2}\,\langle{\downarrow_{\mathrm M}\uparrow_{\mathrm S}}|U_I(t)|{\downarrow_{\mathrm M}\uparrow_{\mathrm S}}\rangle .
+\end{equation}
+The phases drop out of $|c|^2$ and $|a|^2$.
+
+\emph{Step 3: first-order Dyson expansion.} With $U_I(t)=\mathbb 1-i\int_0^t ds\,H_I(s)+O(\gamma^2)$ and Eq.~\eqref{eq:HI}, only the $\sigma_+$ term connects the initial to the final state:
+\begin{equation}
+  c^{(1)}(x)=-i\int_0^{\tM}dt\,\langle{\uparrow_{\mathrm M}\downarrow_{\mathrm S}}|H_I(t)|{\downarrow_{\mathrm M}\uparrow_{\mathrm S}}\rangle
+  =-\frac{i}{2}\int_0^{\tM}dt\,\gamma(t)\,e^{ixt},
+  \label{eq:c1}
+\end{equation}
+up to the irrelevant phase $e^{-ix\tM/2}$. The transition amplitude is thus, to first order, the Fourier transform of the pulse at the detuning $x$. For the no-transition amplitude, $\langle{\downarrow_{\mathrm M}\uparrow_{\mathrm S}}|H_I|{\downarrow_{\mathrm M}\uparrow_{\mathrm S}}\rangle=0$, so $a=e^{ix\tM/2}[1+O(\gamma^2)]$, consistent with $|a|^2+|c|^2=1$. For constant $\gamma$, Eq.~\eqref{eq:c1} reduces to Eq.~(C28).
+
+\emph{Step 4: the integral for the $\sin^2$ pulse.} Write $\sin^2(\pi t/\tM)=\tfrac12[1-\cos\Omega t]$ with $\Omega\equiv2\pi/\tM$, and use $e^{i\Omega\tM}=1$:
 \begin{align}
   \int_0^{\tM}\!dt\,e^{ix t}&=\frac{e^{ix\tM}-1}{ix},\qquad
   \int_0^{\tM}\!dt\,\cos(\Omega t)\,e^{ix t}=\frac{e^{ix\tM}-1}{i}\,\frac{x}{x^2-\Omega^2},\\
   \int_0^{\tM}\!dt\,\gamma(t)e^{ix t}&=\frac{\gpk}{2}\,\frac{e^{ix\tM}-1}{i}\,\frac{\Omega^2}{x(\Omega^2-x^2)} .
 \end{align}
-With $|e^{ix\tM}-1|=2|\sin(x\tM/2)|$,
+\emph{Step 5: the probability.} With $|e^{ix\tM}-1|=2|\sin(x\tM/2)|$, the first-order transition probability $F^{(1)}_{\tM}(x)=|c^{(1)}(x)|^2$ is
 \begin{equation}
   F^{(1)}_{\tM}(x)=\frac{\gpk^2}{4}\,\frac{\sin^2(x\tM/2)}{x^2}\,\frac{\Omega^4}{(\Omega^2-x^2)^2}.
   \label{eq:P1}
 \end{equation}
-This is the rectangular first-order result $\gamma^2\sin^2(x\tM/2)/x^2$ (the small-$\gamma$ limit of Eq.~(C37)) multiplied by a filter, with $\gamma\to\gpk/2$. Two checks: at $x=0$, $F^{(1)}_{\tM}=\gpk^2\tM^2/16=(A/2)^2$ with the pulse area $A=\int\gamma\,dt=\gpk\tM/2$, the small-angle limit of the exact resonant result $\sin^2(A/2)$; and the apparent pole at $x=\Omega$ is cancelled by the zero of $\sin^2(x\tM/2)$. For $x\gg\Omega$ the filter is $(\Omega/x)^4$, so the spectral tail falls off as $x^{-6}$ instead of $x^{-2}$. The reason is the standard one for Fourier tails: $\gamma$ and $\dot\gamma$ vanish at both ends of the pulse, and the first derivative that jumps there is $\ddot\gamma(0)=\ddot\gamma(\tM)=2\pi^2\gpk/\tM^2$. Each integration by parts gives one power of $1/x$, so the amplitude is $\propto\ddot\gamma/x^3$. For the rectangular pulse $\gamma$ itself jumps and the amplitude is $\propto\gamma/x$.
+Through Eq.~\eqref{eq:F-def}, the transition probabilities of the two blocks are then $\Gamma_\nu\simeq F^{(1)}_{\tM}(\delta_\nu)$ and $\Gamma_\mu\simeq F^{(1)}_{\tM}(\delta_\mu)$, to first order in $\gamma$. Equation~\eqref{eq:P1} is the rectangular first-order result $\gamma^2\sin^2(x\tM/2)/x^2$ (the small-$\gamma$ limit of Eq.~(C37)) multiplied by a filter, with $\gamma\to\gpk/2$. Two checks: at $x=0$, $F^{(1)}_{\tM}=\gpk^2\tM^2/16=(A/2)^2$ with the pulse area $A=\int\gamma\,dt=\gpk\tM/2$, the small-angle limit of the exact resonant result $\sin^2(A/2)$; and the apparent pole at $x=\Omega$ is cancelled by the zero of $\sin^2(x\tM/2)$. For $x\gg\Omega$ the filter is $(\Omega/x)^4$, so the spectral tail falls off as $x^{-6}$ instead of $x^{-2}$. The reason is the standard one for Fourier tails: $\gamma$ and $\dot\gamma$ vanish at both ends of the pulse, and the first derivative that jumps there is $\ddot\gamma(0)=\ddot\gamma(\tM)=2\pi^2\gpk/\tM^2$. Each integration by parts gives one power of $1/x$, so the amplitude is $\propto\ddot\gamma/x^3$. For the rectangular pulse $\gamma$ itself jumps and the amplitude is $\propto\gamma/x$.
 
 \paragraph{Validity beyond first order.}
 The following argument is not in Ref.~\cite{Langbehn}. Equation~\eqref{eq:P1} gives the tail correctly even for a strong pulse, $\xi\gg1$, provided $\gpk\ll\wS$. In the adiabatic basis of Eq.~\eqref{eq:block}, the transition amplitude is $\int dt\,\tfrac{\dot\theta}{2}e^{i\Phi(t)}$, with mixing angle $\theta=\arctan(\gamma/x)$ and adiabatic phase $\Phi(t)=\int_0^t\sqrt{x^2+\gamma^2}\,dt'$. The integrand is analytic inside $(0,\tM)$, so for $x\tM\gg1$ its asymptotics comes from the two endpoints. There $\gamma=\dot\gamma=0$, so the leading endpoint terms coincide with those of Eq.~\eqref{eq:P1}, up to corrections of relative order $\gpk^2/x^2$. The one $\gpk$-dependent change that is not small is the relative phase of the two endpoint contributions: $x\tM$ in $\sin^2(x\tM/2)$ becomes $\Phi(\tM)\simeq x\tM+3\gpk^2\tM/(16x)$. This shifts the oscillations but not the envelope. Numerically, integrating the exact $F_{\tM}$ over $x\ge\wS$ reproduces the integral of Eq.~\eqref{eq:P1} within 1--2\% for $\gpk\le0.3\wS$, $\xi\le9$, and $\wS\tM\ge20$.
