@@ -68,7 +68,18 @@ The only change is in the block propagator. For a time-dependent coupling it is 
 \end{equation}
 where $\Oexp$ orders later times to the left. It is no longer given by Eq.~(C11), which relies on $H_\lambda^2\propto\mathbb 1$ being time independent. For $\delta_\lambda\neq0$, $[H_\lambda(t),H_\lambda(t')]\neq0$, and no closed form exists for the pulse~\eqref{eq:pulse}. For constant $\gamma$ the ordering is irrelevant and Eq.~\eqref{eq:U} reduces to Eq.~(C11).
 
-Following Eqs.~(C12)--(C18), define in each ordered block basis $\{|1\rangle,|2\rangle\}$ the no-transition and transition amplitudes
+Each block is spanned by two joint meter--system states, ordered as in Eqs.~(C5)--(C6):
+\begin{center}
+\begin{tabular}{lccc}
+  block & $|1\rangle$ & $|2\rangle$ & $\delta_\lambda$\\[2pt]
+  \hline\\[-8pt]
+  exchange $\nu$ & $|{\uparrow_{\mathrm M}\downarrow_{\mathrm S}}\rangle$ & $|{\downarrow_{\mathrm M}\uparrow_{\mathrm S}}\rangle$ & $\wM-\ws$\\[3pt]
+  pair $\mu$ & $|{\uparrow_{\mathrm M}\uparrow_{\mathrm S}}\rangle$ & $|{\downarrow_{\mathrm M}\downarrow_{\mathrm S}}\rangle$ & $\wM+\ws$
+\end{tabular}
+\end{center}
+The Pauli matrices in Eq.~\eqref{eq:block} act in this two-dimensional space, with $\sigma_z|1\rangle=+|1\rangle$ and $\sigma_z|2\rangle=-|2\rangle$; as noted after Eq.~(C9), they are not operators on the system qubit. In both blocks $|2\rangle$ has the meter in its ground state and $|1\rangle$ has it excited, so a freshly prepared meter starts in $|2\rangle$. For $\ws>0$ the exchange transition $|2\rangle\to|1\rangle$ moves the system excitation into the meter (cooling), while the pair transition $|2\rangle\to|1\rangle$ excites both (heating).
+
+Following Eqs.~(C12)--(C18), define in each block the no-transition and transition amplitudes
 \begin{equation}
   a_\lambda(t)=\langle2|U_\lambda(t)|2\rangle,\qquad c_\lambda(t)=\langle1|U_\lambda(t)|2\rangle ,
   \label{eq:amplitudes}
