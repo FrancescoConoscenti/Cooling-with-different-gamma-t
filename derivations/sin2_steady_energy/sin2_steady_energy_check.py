@@ -6,7 +6,7 @@ Both invariant blocks are two-level problems H = x/2 sz + gamma(t)/2 sx, so ever
 follows from the transition probability F_tM(x) of that problem (P(delta) in this code), computed here by
 piecewise-constant exponentials at segment midpoints. hbar = 1, energies in units of |omega_S|.
 
-Produces fig_G.pdf (cooling area), fig_P.pdf (cooling/heating probability vs meter splitting)
+Produces fig_P.pdf (cooling/heating probability vs meter splitting)
 and fig_Egamma.pdf (steady-state energy vs |omega_S| tM, sin^2 vs step).
 """
 import numpy as np
@@ -190,7 +190,7 @@ if __name__ == "__main__":
     import sys
     which = sys.argv[1] if len(sys.argv) > 1 else "all"   # "G", "E" or "all"
     plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False})
-    if which in ("G", "all"):
+    if which == "G":            # older figure, no longer used in main.tex
         fig_G()
     if which == "E":            # older figure, no longer used in main.tex
         fig_E()
