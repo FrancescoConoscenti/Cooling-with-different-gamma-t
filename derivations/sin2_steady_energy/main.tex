@@ -58,7 +58,7 @@ where $F_{\tM}(x)$ is, as in Eq.~(C37), the transition probability of a two-leve
   valid for $\gpk\ll\wS$ and $\wS\tM\gg 2\pi$, up to an oscillating factor $1+5\sin(\wS\tM)/(\wS\tM)$. The floor $\Esi\simeq\gamma/\pi$ of the rectangular pulse at large $\gamma\tM$ is absent: it is an artefact of abrupt switching.
 \end{itemize}
 
-Equation~\eqref{eq:E-general}, evaluated with the exact $F_{\tM}(x)$, agrees with the exact averaged map within 1--6\% for $\gpk\le0.3\wS$ and $10\le\wS\tM\le80$. At the same peak coupling the $\sin^2$ pulse lowers the cooling limit by two to four orders of magnitude in this range (Fig.~\ref{fig:E}). The price is a slower approach at large $\xi$: the averaged transition probability per collision $C+H$ decreases as $\tM^{-2/3}$ instead of saturating. The analysis is for a single qubit with XX coupling and a broad distribution of meter splittings. Extending it to many-body spectra, and to the second modification of Ref.~\cite{note} ($\gpk\propto\wM$), is left open.
+Equation~\eqref{eq:E-general}, evaluated with the exact $F_{\tM}(x)$, agrees with the exact averaged map within 1\,\% for $\gpk=0.03\wS$ and within 5\,\% for $\gpk=0.1\wS$ over $10\le\wS\tM\le60$; for $\gpk=0.3\wS$ it agrees within 7\,\% for $\wS\tM\ge20$ but deviates by up to 44\,\% at $\wS\tM=10$--15, where both validity conditions are marginal. At the same peak coupling the $\sin^2$ pulse lowers the cooling limit by one to five orders of magnitude in this range (Fig.~\ref{fig:Egamma}). The price is a slower approach at large $\xi$: the averaged transition probability per collision $C+H$ decreases as $\tM^{-2/3}$ instead of saturating. The analysis is for a single qubit with XX coupling and a broad distribution of meter splittings. Extending it to many-body spectra, and to the second modification of Ref.~\cite{note} ($\gpk\propto\wM$), is left open.
 
 \section{What carries over from Appendix C}
 
@@ -290,7 +290,7 @@ This is the analogue of Eq.~(20), valid for any $\xi$ as long as $\gpk\ll\wS$ an
 \begin{figure}[t]
   \centering
   \includegraphics[width=0.85\textwidth]{fig_Egamma}
-  \caption{Steady-state energy as a function of $\wS\tM$ for three peak couplings. Solid: $\sin^2$ pulse, Eq.~\eqref{eq:E-final} with the exact $G(\xi)$ and the first-order tail integrated numerically. Dashed: step at the same peak, Eq.~(20) of Ref.~\cite{Langbehn}. Circles and squares mark $\xi=\gpk\tM=1$ and $\pi$ on each curve. New figure.}
+  \caption{Steady-state energy as a function of $\wS\tM$ for three peak couplings. Solid: $\sin^2$ pulse, Eq.~\eqref{eq:E-final} with the exact $G(\xi)$ and the first-order tail integrated numerically. Dashed: step at the same peak, Eq.~(20) of Ref.~\cite{Langbehn}. Circles and squares mark $\xi=\gpk\tM=1$ and $\pi$ on each curve. Diamonds: exact averaged map for the $\sin^2$ pulse, $\wM$ uniform on $[0,8\wS]$. New figure.}
   \label{fig:Egamma}
 \end{figure}
 
@@ -298,14 +298,7 @@ This is the analogue of Eq.~(20), valid for any $\xi$ as long as $\gpk\ll\wS$ an
 For the rectangular pulse $\Esi\simeq\gamma/[\pi\mathcal J(\gamma\tM)]$, which is $1/(\pi\tM)$ for $\gamma\tM\ll1$ and saturates at $\gamma/\pi$ for $\gamma\tM\gg1$. For the $\sin^2$ pulse with $\xi\ll1$, the energy is again independent of $\gpk$, as in the rectangular case, but falls off as $\tM^{-5}$ instead of $\tM^{-1}$. The ratio of the two is $\tfrac{32\pi^4}{15}(\wS\tM)^{-4}$, about $10^{-3}$ at $\wS\tM=20$. For $\xi\gg\pi$ there is no floor at $\gpk/\pi$. The energy keeps decreasing as $\tM^{-10/3}$, because both $T$ and $I$ decrease with $\tM$ but $T$ decreases faster. The coupling strength no longer sets a cooling limit for a single qubit. Within the conditions below, the residual energy is set by the switching rate $2\pi/\tM$ relative to the gap.
 
 \paragraph{Numerical check.}
-Figure~\ref{fig:E} compares Eq.~\eqref{eq:E-final} with the exact averaged map. The exact map is computed from $\wS H/(C+H)$ with $F_{\tM}$ obtained by integrating the Schrödinger equation of Eq.~\eqref{eq:block}, for $\wM$ uniform on $[0,8\wS]$. Equation~\eqref{eq:E-general} with the exact $G$ and the first-order $T$ agrees within 1--6\%. Where it is shown ($\xi>6$, $\wS\tM\ge20$), the large-$\xi$ closed form follows the full result within about 25\%, and the largest deviations occur near the minima of $G$. The small-$\xi$ closed form needs both $\xi\ll1$ and $\wS\tM\gg2\pi$, that is, $\gpk\ll\tM^{-1}\ll\wS/2\pi$. For $\gpk=0.1\wS$ only $\wS\tM\lesssim15$ is available, and there the $O((\wS\tM)^{-2})$ terms of Eq.~\eqref{eq:T} put it off by up to a factor of 3.
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\textwidth]{fig_E}
-  \caption{Steady-state excess energy of a qubit as a function of the collision time, for two peak couplings, with $\wM$ uniform on $[0,8\wS]$. Circles: exact averaged map for the $\sin^2$ pulse. Solid blue: Eq.~\eqref{eq:E-general} with the exact cooling area and the first-order tail. Dashed grey and dotted orange: the closed-form limits~\eqref{eq:E-limits}, each shown in its own range of $\xi$. Green: rectangular pulse, Eq.~(20) of Ref.~\cite{Langbehn}, at the same peak coupling (solid) and at the same area, $\gamma=\gpk/2$ (dashed). New figure, not from the references.}
-  \label{fig:E}
-\end{figure}
+The diamonds in Fig.~\ref{fig:Egamma} are the exact averaged map, $\wS H/(C+H)$ with $F_{\tM}$ obtained by integrating the Schrödinger equation of Eq.~\eqref{eq:block} and $\wM$ uniform on $[0,8\wS]$. Equation~\eqref{eq:E-final}, with the exact $G$ and the first-order $T$, agrees with them within 1\,\% for $\gpk=0.03\wS$ and within 5\,\% for $\gpk=0.1\wS$. For $\gpk=0.3\wS$ it agrees within 7\,\% for $\wS\tM\ge20$, but deviates by 44\,\% and 17\,\% at $\wS\tM=10$ and 15: there $\gpk/\wS=0.3$ and $\wS\tM\lesssim2\pi\times2$, so neither condition of the heating-tail calculation holds well. The closed forms~\eqref{eq:E-limits} are less accurate than Eq.~\eqref{eq:E-final} (not shown in the figure). Where $\xi>6$ and $\wS\tM\ge20$, the large-$\xi$ form follows the full result within about 25\,\%, with the largest deviations near the minima of $G$. The small-$\xi$ form needs both $\xi\ll1$ and $\wS\tM\gg2\pi$, that is, $\gpk\ll\tM^{-1}\ll\wS/2\pi$. For $\gpk=0.1\wS$ only $\wS\tM\lesssim15$ is available, and there the $O((\wS\tM)^{-2})$ terms of Eq.~\eqref{eq:T} put it off by up to a factor of 3.
 
 \paragraph{Number of collisions.}
 For a uniform distribution on $[0,\omega_{\mathrm M,\max}]$, Eq.~(C53) still applies and gives the number of collisions and the total interaction time

@@ -6,7 +6,8 @@ Both invariant blocks are two-level problems H = x/2 sz + gamma(t)/2 sx, so ever
 follows from the transition probability F_tM(x) of that problem (P(delta) in this code), computed here by
 piecewise-constant exponentials at segment midpoints. hbar = 1, energies in units of |omega_S|.
 
-Produces fig_G.pdf (cooling area) and fig_E.pdf (steady-state energy).
+Produces fig_G.pdf (cooling area), fig_P.pdf (cooling/heating probability vs meter splitting)
+and fig_Egamma.pdf (steady-state energy vs |omega_S| tM, sin^2 vs step).
 """
 import numpy as np
 import matplotlib
@@ -164,6 +165,10 @@ def fig_Egamma(wS=1.0):
         Er = np.array([E_rect_eq20(g, t) for t in tMs])
         ax.loglog(tMs, Er, color=c, lw=1.4, ls="--")
         ax.loglog(tMs, Es, color=c, lw=1.8, label=rf"$\gamma_{{\rm pk}}={g}\,|\omega_{{\rm S}}|$")
+        tm_pts = np.array([10, 15, 20, 30, 45, 60])
+        E_pts = np.array([E_exact_map(g, t) for t in tm_pts])
+        print(f"gamma={g}: exact map", dict(zip(tm_pts.tolist(), E_pts.tolist())))
+        ax.plot(tm_pts, E_pts, "D", color=c, ms=4.5, zorder=4)
         for xi, mk in ((1.0, "o"), (np.pi, "s")):
             t = xi / g
             if tMs[0] <= t <= tMs[-1]:
@@ -173,7 +178,8 @@ def fig_Egamma(wS=1.0):
     extra = [Line2D([], [], color="#666666", lw=1.8, label=r"$\sin^2$, $t_M T/G(\xi)$"),
              Line2D([], [], color="#666666", lw=1.4, ls="--", label="step, Eq. (20) of Ref. [1]"),
              Line2D([], [], marker="o", ls="", color="#666666", mfc="white", label=r"$\xi=1$"),
-             Line2D([], [], marker="s", ls="", color="#666666", mfc="white", label=r"$\xi=\pi$")]
+             Line2D([], [], marker="s", ls="", color="#666666", mfc="white", label=r"$\xi=\pi$"),
+             Line2D([], [], marker="D", ls="", color="#666666", ms=4.5, label=r"$\sin^2$, exact averaged map")]
     h, l = ax.get_legend_handles_labels()
     ax.legend(h + extra, l + [e.get_label() for e in extra], frameon=False, fontsize=8, loc="lower left", ncol=2)
     ax.set_xlabel(r"$|\omega_{\rm S}|\,t_M$"); ax.set_ylabel(r"$E_{\rm S,\infty}/|\omega_{\rm S}|$")
@@ -186,7 +192,7 @@ if __name__ == "__main__":
     plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False})
     if which in ("G", "all"):
         fig_G()
-    if which in ("E", "all"):
+    if which == "E":            # older figure, no longer used in main.tex
         fig_E()
     if which in ("P", "all"):
         fig_P()
