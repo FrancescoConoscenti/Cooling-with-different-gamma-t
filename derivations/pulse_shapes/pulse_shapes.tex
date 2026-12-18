@@ -1,0 +1,237 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\newcommand{\gpk}{\gamma_{\mathrm{pk}}}
+\newcommand{\tM}{t_M}
+\newcommand{\eE}{\varepsilon_E}
+\newcommand{\dmax}{\delta_{\max}}
+
+\title{Why the pulse shape changes passive cooling:\\ ramped steps, $\sin^2$ and Blackman pulses compared with the step}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Summary}
+
+The repository contains brute-force trajectory simulations of the passive cooling protocol for an $N=4$ XYZ chain with one auxiliary qubit, run with five coupling pulses $\gamma(t)$ of the same duration $\tM$: the rectangular step of the original protocol, two trapezoids with linear ramps (``ramp 5\,\%'' and ``ramp 10\,\%''), the $\sin^2$ pulse, and the Blackman pulse. Each shaped pulse is run at the same peak coupling as the step and at the same pulse area. This note explains the results.
+
+Everything follows from two properties of the pulse, both visible in its Fourier transform $\tilde g(\omega)=\int_0^{\tM}\gamma(t)e^{i\omega t}dt$:
+\begin{itemize}
+\item \textbf{The cooling speed is set by $\int\gamma(t)^2dt$.} Because the auxiliary splitting $\delta$ is drawn at random, the cooling rate per collision is the spectral weight $\int|\tilde g|^2d\omega$, which by Parseval is $2\pi\int\gamma^2dt$. The ramps keep $\int\gamma^2$ within 7--13\,\% of the step and cool equally fast. At the same peak, $\sin^2$ and Blackman have $\int\gamma^2$ smaller by 2.7 and 3.3 and cool that much slower; at the same area they have it larger by 1.5 and 1.7 and cool faster than the step.
+\item \textbf{The error floor is set by the high-frequency tail of $|\tilde g(\omega)|^2$.} Heating needs $\omega=\Delta E+\delta\ge\Delta$, far above the resonance. The tail is set by the first derivative of $\gamma(t)$ that jumps at the ends of the pulse: $\gamma$ for the step ($|\tilde g|^2\propto\omega^{-2}$), $\dot\gamma$ for the ramps ($\omega^{-4}$), $\ddot\gamma$ for $\sin^2$ and Blackman ($\omega^{-6}$). Blackman has the same power law as $\sin^2$ but a jump in $\ddot\gamma$ that is 2.8 times smaller, hence a tail 7.7 times lower and a floor about 6.7 times lower.
+\end{itemize}
+
+A first-order rate model built only from $|\tilde g(\omega)|^2$ and the spectrum of the chain, with no fitted parameter, reproduces the measured heating per collision within 2.5\,\%, every stationary error floor within 10\,\% (Fig.~\ref{fig:floors}), and, after one correction explained in Sec.~\ref{sec:speed}, every speed ratio within about 3\,\%. The floors span five orders of magnitude, from $6\times10^{-3}$ (step) to $6\times10^{-9}$ (Blackman). At the same area the $\sin^2$ and Blackman pulses are both faster than the step and have floors $10^5$--$10^6$ times lower; the price is a peak coupling 2--2.4 times higher. The first-order picture fails at strong coupling ($\gamma=0.3$, $\gamma\tM=9$), as discussed in Sec.~\ref{sec:strong}.
+
+\section{Setup and data}
+
+The system is the open XYZ chain $H_{\mathrm{sys}}=\sum_{k=1}^{3}(J_x\sigma^x_k\sigma^x_{k+1}+J_y\sigma^y_k\sigma^y_{k+1}+J_z\sigma^z_k\sigma^z_{k+1})$ with $(J_x,J_y,J_z)=(1,1.2,0.7)$, ground-state energy $E_0=-6.276$, gap $\Delta=2.135$ and bandwidth $W=10.12$. One auxiliary qubit with splitting $\delta\sim U[0,\dmax]$, $\dmax=10$, couples to site 1 through $\gamma(t)\,\tfrac12(\mathbf n\cdot\boldsymbol\sigma_1)\otimes\sigma^x_{\mathrm{aux}}$, with a new random direction $\mathbf n$ and a new $\delta$ in every collision, and is reset to its ground state after each collision. The figures of merit are the energy error $\eE=(\langle H_{\mathrm{sys}}\rangle-E_0)/|E_0|$ and the infidelity $1-F$.
+
+The data are those of the notebooks \path{protocol_comparison_gamma_trajectories_tM20_figures.ipynb} ($\tM=20$, $\gamma=0.1,0.07,0.04$) and \path{protocol_comparison_gamma_trajectories.ipynb} ($\tM=30$, $\gamma=0.3,0.1,0.06,0.03$): 16 density-matrix trajectories per run, piecewise-constant evolution with $\tM/\Delta t=120$ and 180 steps, converged for the heating rate (their Check~A). Floors are means over the last quarter of each run.
+
+\begin{table}[h]
+\centering
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccccc}
+\toprule
+shape & $f(s)=\gamma/\gpk$, $s=t/\tM$ & $\int f$ & $\int f^2$ & $\frac{\int f^2}{(\int f)^2}$ & jumps at ends & tail\\
+\midrule
+step & $1$ & 1 & 1 & 1 & $\gamma$ & $\omega^{-2}$\\
+ramp 5\,\% & trapezoid, $r=0.05$ & 0.95 & 0.933 & 1.034 & $\dot\gamma$ & $\omega^{-4}$\\
+ramp 10\,\% & trapezoid, $r=0.10$ & 0.90 & 0.867 & 1.070 & $\dot\gamma$ & $\omega^{-4}$\\
+$\sin^2$ & $\tfrac12-\tfrac12\cos2\pi s$ & 0.5 & 0.375 & 1.500 & $\ddot\gamma$ & $\omega^{-6}$\\
+Blackman & $0.42-0.5\cos2\pi s+0.08\cos4\pi s$ & 0.42 & 0.305 & 1.727 & $\ddot\gamma$ (small) & $\omega^{-6}$\\
+\bottomrule
+\end{tabular}
+\caption{The five pulses. A trapezoid has linear ramps of duration $\tau=r\tM$ at both ends. ``Same peak'' uses $\gpk=\gamma$; ``same area'' uses $\gpk=\gamma/\!\int f$, so that $\int\gamma\,dt=\gamma\tM$ for every shape.}
+\label{tab:shapes}
+\end{table}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{fig_shapes}
+  \caption{The pulses at the same peak (left) and at the same area (right), in units of the reference coupling $\gamma$.}
+  \label{fig:shapes}
+\end{figure}
+
+\section{First-order picture: one function decides everything}
+\label{sec:model}
+
+To first order in $\gamma$, a collision moves the system from eigenstate $|a\rangle$ to $|b\rangle$ while exciting the auxiliary with amplitude
+\begin{equation}
+  c_{a\to b}=-\frac{i}{2}\langle b|A|a\rangle\,\tilde g(\omega),\qquad
+  \tilde g(\omega)=\int_0^{\tM}dt\,\gamma(t)\,e^{i\omega t},\qquad \omega=E_b-E_a+\delta ,
+  \label{eq:amp}
+\end{equation}
+with $A=\mathbf n\cdot\boldsymbol\sigma_1$. This is the many-level version of the first-order amplitude of the $\sin^2$ notes, Eq.~(14) there, with the detuning $x$ replaced by $\omega=E_b-E_a+\delta$. Averaging $|c_{a\to b}|^2$ over isotropic $\mathbf n$ and uniform $\delta$ gives the mean transition probability per collision,
+\begin{equation}
+  W_{b\leftarrow a}=\frac{M_{ba}}{4\dmax}\int_0^{\dmax}d\delta\,|\tilde g(E_b-E_a+\delta)|^2,\qquad
+  M_{ba}=\frac13\sum_{\alpha}|\langle b|\sigma_1^\alpha|a\rangle|^2 .
+  \label{eq:rate}
+\end{equation}
+Two cases follow.
+
+\paragraph{Cooling ($E_b<E_a$): the integral covers the resonance.} If $E_a-E_b$ lies inside $[0,\dmax]$, the $\delta$ integral runs across the main peak of $|\tilde g|^2$ at $\omega=0$, which is much narrower than $\dmax$. The integral is then close to the whole spectral weight, and by Parseval's theorem
+\begin{equation}
+  W_{b\leftarrow a}\simeq\frac{M_{ba}}{4\dmax}\int_{-\infty}^{\infty}|\tilde g(\omega)|^2d\omega=\frac{M_{ba}}{4\dmax}\,2\pi\int_0^{\tM}\gamma(t)^2dt .
+  \label{eq:parseval}
+\end{equation}
+The pulse enters only through $\int\gamma^2dt$; its shape and its area do not matter. This is the randomised-$\delta$ version of Eq.~(22) of the $\sin^2$ notes.
+
+\paragraph{Heating ($E_b>E_a$): only the tail.} Now $\omega=E_b-E_a+\delta\ge\Delta$ for every $\delta\ge0$, and the integral samples $|\tilde g|^2$ only in the window $\omega\in[E_b-E_a,\,E_b-E_a+\dmax]$, far above the main peak, whose width is $\sim2\pi/\tM=0.2$--$0.3$ here. The heating rates are therefore set by the high-frequency tail of the pulse spectrum.
+
+\paragraph{The rate model.} Equation~\eqref{eq:rate} defines a classical Markov chain on the 16 eigenstates. Its fixed point gives a first-order estimate of the floor. The model neglects coherences between eigenstates (secular approximation) and all orders beyond $\gamma^2$; it has no free parameter. Both heating and cooling rates are proportional to $\gpk^2$, so the model's floor is independent of $\gpk$ and therefore identical for the same-peak and same-area runs of a given shape.
+
+\paragraph{Check against the data.} For the heating out of the ground state per collision, the model gives $2.02\times10^{-5}$, $4.01\times10^{-6}$, $4.64\times10^{-7}$, $3.12\times10^{-10}$, $3.48\times10^{-11}$ for step, ramp 5\,\%, ramp 10\,\%, $\sin^2$, Blackman at $\tM=20$, $\gamma=0.04$; the converged values of Check~A in the notebook are $2.00\times10^{-5}$, $3.97\times10^{-6}$, $4.71\times10^{-7}$, $3.05\times10^{-10}$, $3.40\times10^{-11}$. The floors are compared in Fig.~\ref{fig:floors}: every stationary floor agrees with the model within 10\,\%, over five decades. The ramps are 5--9\,\% below the model, the others within 3\,\%. The two runs that are visibly off, $\sin^2$ and Blackman at the same peak and $\tM=20$, had not reached their floor at the end of the run (open markers); their stored values are upper bounds, consistent with the model.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_floors}
+  \caption{Floor of $\eE$ for the weakest coupling of each set of runs. Filled markers: trajectory data, mean over the last quarter of the run; open markers with arrows: not yet stationary, so an upper bound. Black bars: first-order rate model, Eq.~\eqref{eq:rate}, which gives the same value for same peak and same area. New figure from the stored trajectories.}
+  \label{fig:floors}
+\end{figure}
+
+\section{The spectra of the pulses}
+\label{sec:spectra}
+
+The tails follow from a standard fact about Fourier transforms: if $\gamma$ and its first $k-1$ derivatives vanish at both ends of the pulse but the $k$-th does not, repeated integration by parts gives $|\tilde g(\omega)|\simeq|\gamma^{(k)}(0)|\,|1-e^{i\omega\tM}|/\omega^{k+1}$ for $\omega\gg2\pi/\tM$. Averaging the fast factor $|1-e^{i\omega\tM}|^2$ to 2,
+\begin{equation}
+  \overline{|\tilde g(\omega)|^2}\simeq\frac{2\,|\gamma^{(k)}(0)|^2}{\omega^{2k+2}} .
+  \label{eq:tail}
+\end{equation}
+The closed forms, derived here, are as follows.
+
+\emph{Step:} $|\tilde g|^2=4\gpk^2\sin^2(\omega\tM/2)/\omega^2$, so $k=0$ and the tail is $2\gpk^2/\omega^2$, independent of $\tM$.
+
+\emph{Trapezoid:} it is a box of length $L=(1-r)\tM$ convolved with a box of length $\tau=r\tM$ and unit area. The transform is the product,
+\begin{equation}
+  |\tilde g_{\mathrm{ramp}}|^2=\frac{4\gpk^2\sin^2(\omega L/2)}{\omega^2}\,\mathrm{sinc}^2\!\Big(\frac{\omega\tau}{2}\Big),\qquad \mathrm{sinc}\,x=\frac{\sin x}{x}.
+  \label{eq:ramp}
+\end{equation}
+The ramps multiply the step spectrum by a filter $\mathrm{sinc}^2(\omega\tau/2)$, whose average for $\omega\tau\gg1$ is $2/(\omega\tau)^2$: $k=1$, tail $\propto\omega^{-4}$, with zeros at $\omega=2\pi m/\tau$.
+
+\emph{Cosine sums} ($\sin^2$, Blackman): with $f=a_0-a_1\cos\Omega t+a_2\cos2\Omega t$, $\Omega=2\pi/\tM$, and $e^{i\Omega\tM}=1$,
+\begin{equation}
+\begin{split}
+  \tilde g&=\gpk\,\frac{e^{i\omega\tM}-1}{i}\left[\frac{a_0}{\omega}-\frac{a_1\,\omega}{\omega^2-\Omega^2}+\frac{a_2\,\omega}{\omega^2-4\Omega^2}\right]\\
+  &=\gpk\,\frac{e^{i\omega\tM}-1}{i}\left[\frac{a_0-a_1+a_2}{\omega}+\frac{(4a_2-a_1)\Omega^2}{\omega^3}+\frac{(16a_2-a_1)\Omega^4}{\omega^5}+\dots\right].
+\end{split}
+  \label{eq:cos}
+\end{equation}
+For $\sin^2$, $(a_0,a_1,a_2)=(\tfrac12,\tfrac12,0)$, this is Eq.~(16) of the $\sin^2$ notes. Both pulses have $a_0-a_1+a_2=f(0)=0$, so the $\omega^{-1}$ term vanishes, and the leading term is the $\omega^{-3}$ one, with coefficient $(4a_2-a_1)\Omega^2=-\ddot\gamma(0)/\gpk$. Its value is $-0.5\,\Omega^2$ for $\sin^2$ and $-0.18\,\Omega^2$ for Blackman. The two tails therefore have the same power law, $\omega^{-6}$, but
+\begin{equation}
+  \frac{\text{tail}_{\mathrm{Blackman}}}{\text{tail}_{\sin^2}}=\left(\frac{0.18}{0.5}\right)^2=0.13 .
+  \label{eq:BS}
+\end{equation}
+Figure~\ref{fig:spectra} shows the envelopes at $\tM=30$, together with the heating window of the ground state.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.85\textwidth]{fig_spectra}
+  \caption{Envelopes of $|\tilde g(\omega)|^2$ at the same peak, $\tM=30$, with the fast factor $\sin^2(\omega L/2)$ replaced by its mean $1/2$. Shaded: the window $\omega=E_b-E_0+\delta$ sampled by heating out of the ground state into the first excited level ($\delta\in[0,10]$); higher levels sample higher $\omega$. Dashed: the $\sin^4$ pulse of Sec.~\ref{sec:sin4}, not simulated. New figure.}
+  \label{fig:spectra}
+\end{figure}
+
+\section{Ramped steps}
+\label{sec:ramps}
+
+\paragraph{Why they cool as fast as the step.} A ramp of length $\tau=r\tM$ at each end removes only $\tfrac43 r$ of $\int\gamma^2$ (each linear ramp contributes $\tau/3$ instead of $\tau$). By Eq.~\eqref{eq:parseval} the cooling rate drops by 7\,\% (ramp 5\,\%) and 13\,\% (ramp 10\,\%) at the same peak; at the same area the peak rises by $1/(1-r)$ and $\int\gamma^2$ rises by 3\,\% and 7\,\%. The measured times to reach $\eE\le5\,\%$ are within 3\,\% of these predictions once the step's own floor is accounted for (Sec.~\ref{sec:speed}). Ramps are therefore free in speed.
+
+\paragraph{Why their floor is 7--90 times lower.} The plateau and the overall duration are almost those of the step, so near resonance the ramp spectrum is the step spectrum. What changes is the tail: by Eq.~\eqref{eq:ramp} the ramps multiply the heating rates by $\mathrm{sinc}^2(\omega\tau/2)\approx2/(\omega\tau)^2$ for $\omega\tau\gg1$, at the heating frequencies $\omega\ge\Delta$. The sharp corners at the ends of the ramps still radiate, but only through the jump in $\dot\gamma$, which is weaker by one power of $\omega$. With $\tau=1.5$ ($t_M=30$, $r=0.05$) and $\omega\approx3$ this factor is $\approx0.1$; with $\tau=3$ it is $\approx0.025$. The measured floors relative to the step are $0.047$ and $0.011$ at $\tM=30$ ($0.14$ and $0.018$ at $\tM=20$, where $\tau$ is shorter).
+
+\paragraph{Why doubling $r$ gains 4 at $\tM=30$ but 8 at $\tM=20$.} In the asymptotic regime the floor scales as $\tau^{-2}$, so doubling the ramp gives a factor 4. This holds at $\tM=30$: $3.04\times10^{-4}\to7.28\times10^{-5}$, factor 4.2. At $\tM=20$ the gain is 7.7 ($1.34\times10^{-3}\to1.73\times10^{-4}$) because $\omega\tau$ is not large: for $\tau=2$ (ramp 10\,\%) the first zero of the sinc filter, $\omega=2\pi/\tau=3.1$, falls in the lower part of the heating window, which carries the largest weight ($\propto\omega^{-4}$), and cuts the heating more than $2/(\omega\tau)^2$ suggests. The rate model with the exact filter reproduces both factors (4.1 and 7.4). Figure~\ref{fig:spectra} shows the analogous situation at $\tM=30$, where the first zero of ramp 10\,\% ($\tau=3$) sits at $\omega=2.09$, at the bottom edge of the window.
+
+\paragraph{Scaling with $\tM$.} At fixed $r$, $\tau\propto\tM$, so the tail scales as $\tM^{-2}$ and the floor, heating over cooling $\propto\gpk^2\tM$, as $\tM^{-3}$, against $\tM^{-1}$ for the step. Between $\tM=20$ and $30$ the step floor drops by 1.47 ($1.5$ predicted) and the ramp floors by 4.4 and 2.4; the asymptotic value is $1.5^3=3.4$, and the deviations are again the sinc zeros moving through the window (the model gives 4.3 and 2.4).
+
+\section{$\sin^2$ and Blackman compared with the step}
+\label{sec:smooth}
+
+\subsection{Speed: same peak and same area give opposite answers}
+
+By Eq.~\eqref{eq:parseval} the time to reach a threshold scales as $1/\!\int\gamma^2dt$. At the same peak, $\int f^2=0.375$ ($\sin^2$) and $0.305$ (Blackman) predict 2.67 and 3.28 times slower cooling than the step; at the same area, $\int f^2/(\int f)^2=1.50$ and $1.73$ predict 1.50 and 1.73 times \emph{faster} cooling. The data agree (Table~\ref{tab:speed}).
+
+The reason for the reversal is the Cauchy--Schwarz inequality $\int_0^{\tM}\gamma^2dt\ge(\int_0^{\tM}\gamma\,dt)^2/\tM$, with equality only for a constant $\gamma$. At fixed area, the step is the pulse with the \emph{smallest} $\int\gamma^2$, so it is the slowest cooler per unit area; concentrating the same area into a peaked pulse raises $\int\gamma^2$. At fixed peak, the step is the pulse with the \emph{largest} $\int\gamma^2$. The most peaked pulse, Blackman, is therefore the slowest at the same peak and the fastest at the same area (Fig.~\ref{fig:curves}).
+
+\subsection{Floors: five to six orders of magnitude below the step}
+
+Both pulses vanish at the ends together with their first derivative, so their spectra fall as $\omega^{-6}$ instead of $\omega^{-2}$ (Fig.~\ref{fig:spectra}). With the envelopes $2\gpk^2/\omega^2$ (step) and $2\gpk^2(4a_2-a_1)^2\Omega^4/\omega^6$, the heating is suppressed relative to the step by $(4a_2-a_1)^2(\Omega/\omega)^4$, which at $\omega\approx3$ and $\tM=30$ is $6\times10^{-6}$ for $\sin^2$ and $8\times10^{-7}$ for Blackman. The cooling rates differ from the step only by the factor $\int f^2$, so the floors drop by about the same factors: the measured floor ratios to the step are $6\times10^{-6}$ and $9\times10^{-7}$. Measured at $\tM=30$, $\gamma=0.03$: step $6.4\times10^{-3}$, $\sin^2$ $3.8\times10^{-8}$, Blackman $5.6\times10^{-9}$.
+
+\paragraph{Why Blackman beats $\sin^2$.} The power law is the same; the coefficient is not. Equation~\eqref{eq:BS} gives a Blackman heating 7.7 times lower than $\sin^2$; Check~A measures 8.3 at $\tM=30$, $\gamma=0.1$ (finest time step). The floor is heating over cooling, and Blackman also cools more slowly, by $0.305/0.375=0.81$. Its floor is therefore $0.13/0.81=0.16$ of the $\sin^2$ floor, i.e.\ 6.3 times lower. Measured: 6.7 ($\tM=30$) and 7.2 ($\tM=20$, same area); the rate model gives 6.7 and 7.2. Physically, the Blackman window is closer to switching on as $t^4$: its $\ddot\gamma(0)$ is $0.72\pi^2\gpk/\tM^2$ against $2\pi^2\gpk/\tM^2$ for $\sin^2$.
+
+\paragraph{Scaling with $\tM$.} The tail coefficient scales as $\Omega^4\propto\tM^{-4}$ and cooling as $\tM$, so the floor scales as $\tM^{-5}$, the many-level version of Eq.~(24) of the $\sin^2$ notes. Between $\tM=20$ and $30$ the same-area floors drop by 6.8 ($\sin^2$) and 6.3 (Blackman), against $1.5^5=7.6$; the difference is the oscillating correction $1+5\sin(\omega\tM)/(\omega\tM)$ of those notes, and the rate model gives 6.9 and 6.4.
+
+\paragraph{The cost: time to reach the floor.} The floor is reached only after the slow part of the relaxation has died out, and the lower the floor, the longer it takes (Fig.~\ref{fig:curves}). At $\gamma=0.06$, $\tM=30$ the step is at its floor after $\sim10^5$ time units, while $\sin^2$ and Blackman at the same peak need $\sim10^6$. At the same area they are faster at every threshold: $\eE\le1\,\%$ is reached at $t=4.2\times10^4$ ($\sin^2$) and $3.6\times10^4$ (Blackman), against $7.9\times10^4$ for the step, whose floor ($0.68\,\%$) is only just below 1\,\%.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_curves}
+  \caption{Mean energy error versus time, $\tM=30$, $\gamma=0.06$, 16 trajectories, same peak (left) and same area (right). Dashed: 5\,\% and 1\,\%. New figure from the stored trajectories.}
+  \label{fig:curves}
+\end{figure}
+
+\subsection{An even smoother pulse: $\sin^4$}
+\label{sec:sin4}
+
+Equation~\eqref{eq:cos} shows how to remove the $\omega^{-6}$ term altogether: choose $4a_2=a_1$ as well as $a_0-a_1+a_2=0$. With $a_1=\tfrac12$ this gives $(a_0,a_1,a_2)=(\tfrac38,\tfrac12,\tfrac18)$, which is exactly $\sin^4(\pi s)$. Its first non-vanishing coefficient is $(16a_2-a_1)\Omega^4=1.5\,\Omega^4$, so its tail falls as $\omega^{-10}$ (Fig.~\ref{fig:spectra}). The Blackman coefficients $(0.42,0.5,0.08)$ are close to these but not equal, which is why Blackman's $\ddot\gamma(0)$ is small but nonzero. The rate model predicts a floor of $2\times10^{-11}$ for $\sin^4$ at $\tM=30$, about 270 times below Blackman, with $\int f^2=35/128=0.273$: 3.7 times slower than the step at the same peak and 1.94 times faster at the same area (peak $2.67\gamma$). This is a first-order prediction; $\sin^4$ was not simulated.
+
+\section{Speed ratios in detail}
+\label{sec:speed}
+
+Table~\ref{tab:speed} lists $t_{\mathrm{shape}}/t_{\mathrm{step}}$ for reaching $\eE\le5\,\%$. The raw Parseval prediction overestimates every ratio, by 4--10\,\%. The reason is the step, not the shaped pulses: its floor, $\eE^\infty=0.6$--$0.9\,\%$, is not negligible against the 5\,\% threshold. For an exponential approach $\eE(t)=\eE^\infty+(\eE(0)-\eE^\infty)e^{-\Gamma t}$ the threshold time is $\Gamma^{-1}\ln[(\eE(0)-\eE^\infty)/(0.05-\eE^\infty)]$, which with $\eE(0)=1.33$ lengthens the step's time by $1/0.942$ ($\tM=20$) and $1/0.961$ ($\tM=30$) compared with a floor-free relaxation. The floors of the shaped pulses are too small to matter. With this correction every ratio agrees within about 3\,\%; the same-peak $\sin^2$ and Blackman runs remain 3\,\% faster than predicted, the largest residual.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{llcccccc}
+\toprule
+& & \multicolumn{3}{c}{$\tM=20$, $\gamma=0.04$} & \multicolumn{3}{c}{$\tM=30$, $\gamma=0.03$}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+comparison & shape & Parseval & corrected & measured & Parseval & corrected & measured\\
+\midrule
+same peak & ramp 5\,\% & 1.072 & 1.009 & 1.013 & 1.072 & 1.030 & 1.029\\
+          & ramp 10\,\% & 1.154 & 1.087 & 1.075 & 1.154 & 1.109 & 1.107\\
+          & $\sin^2$ & 2.667 & 2.511 & 2.432 & 2.667 & 2.563 & 2.488\\
+          & Blackman & 3.283 & 3.092 & 2.994 & 3.283 & 3.155 & 3.052\\
+same area & ramp 5\,\% & 0.967 & 0.911 & 0.917 & 0.967 & 0.929 & 0.929\\
+          & ramp 10\,\% & 0.935 & 0.880 & 0.881 & 0.935 & 0.898 & 0.896\\
+          & $\sin^2$ & 0.667 & 0.628 & 0.628 & 0.667 & 0.641 & 0.640\\
+          & Blackman & 0.579 & 0.545 & 0.539 & 0.579 & 0.557 & 0.559\\
+\bottomrule
+\end{tabular}
+\caption{$t_{\mathrm{shape}}/t_{\mathrm{step}}$ to reach $\eE\le5\,\%$ (smaller = faster). ``Parseval'': $\int\gamma_{\mathrm{step}}^2/\int\gamma_{\mathrm{shape}}^2$. ``Corrected'': times the step-floor factor 0.942 or 0.961. ``Measured'': notebook tables, bootstrap errors 1--2\,\%.}
+\label{tab:speed}
+\end{table}
+
+\section{Beyond first order: strong coupling}
+\label{sec:strong}
+
+At $\tM=30$, $\gamma=0.3$ the step has $\gamma\tM=9$ and the first-order picture breaks down in the way described for a single qubit in the $\sin^2$ notes. Three observations:
+\begin{itemize}
+\item The step floor rises from $6.4$--$6.8\times10^{-3}$ ($\gamma\le0.06$) to $8.0\times10^{-3}$ ($\gamma=0.1$) and $2.8\times10^{-2}$ ($\gamma=0.3$). This is the crossover to the saturated regime of Eq.~(20) of Ref.~\cite{Langbehn}, where the step floor grows with $\gamma$: the resonant transfer saturates (Rabi oscillation) while the tail heating keeps growing as $\gamma^2$.
+\item The speed rule fails: $\sin^2$ at the same peak is only 1.05 times slower than the step instead of 2.67, because the step's resonant transfer saturates and loses its $\int\gamma^2$ advantage.
+\item The smooth-pulse floors rise too: $\sin^2$ from $3.8\times10^{-8}$ (weak) to $7.7\times10^{-8}$ ($\gpk=0.3$) and $3.3\times10^{-7}$ ($\gpk=0.6$, same area). For strong smooth pulses the cooling per collision grows more slowly than $\gpk^2$ (adiabatic return near resonance, Sec.~4.2 of the $\sin^2$ notes), while the tail heating stays $\propto\gpk^2$. The floors are still 4--5 orders of magnitude below the step.
+\end{itemize}
+
+\section{Caveats}
+
+\begin{itemize}
+\item Floors and speeds come from 16 trajectories per run; their bootstrap errors are 1--2\,\%. The two runs marked as not stationary in Fig.~\ref{fig:floors} give only upper bounds.
+\item The rate model is first order and secular. Its 5--9\,\% overestimate of the ramp floors is not explained here; it may come from coherences or from the $\delta$-edges of the window, and was not investigated.
+\item All comparisons are at fixed $\tM$. Comparing at fixed area by lengthening $\tM$ at the same peak is a different question and was not simulated.
+\item The floor and speed estimates of the older averaged-channel notebook were affected by a staircase discretisation artefact (overview, Sec.~5.5); the trajectory runs used here are converged for the heating rate, and the rate model has no discretisation at all, so its agreement with the data is an independent confirmation of that convergence.
+\end{itemize}
+
+The model and the figures are produced by \texttt{first\_order\_model.py} and \texttt{make\_figures.py} in this folder, from the trajectory files in \texttt{protocol\_different\_gamma\_t/gamma}.
+
+\begin{thebibliography}{9}
+\bibitem{Langbehn} J.~Langbehn \emph{et al.}, \emph{Universal cooling of quantum systems via randomized measurements}, manuscript dated November 9, 2026 (version provided by the user).
+\bibitem{notes} \emph{Steady-state energy of the single-qubit cooling protocol with a smooth $\sin^2$ coupling pulse}, \texttt{derivations/sin2\_steady\_energy/main.pdf} in this repository (``the $\sin^2$ notes'').
+\bibitem{overview} \texttt{protocol\_different\_gamma\_t/gamma/protocol\_comparison\_gamma\_overview.md} in this repository (``overview'').
+\end{thebibliography}
+
+\end{document}
