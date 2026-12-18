@@ -157,7 +157,18 @@ Through Eq.~\eqref{eq:F-def}, the transition probabilities of the two blocks are
 \end{itemize}
 Step and $\sin^2$ pulses compared at the same peak therefore have the same RWA quality but different resonant rotations, and compared at the same area the reverse. Neither choice matches the weak-coupling cooling rate, which is set by $\int\gamma^2dt$, Eq.~\eqref{eq:parseval}; Fig.~\ref{fig:tradeoff} avoids the choice altogether.
 
-For a distribution that is flat, $p(\wM)\simeq p_0$, over the range where $F_{\tM}$ is appreciable (Appendix~C~6), Eqs.~(C60)--(C63) follow by the same change of variables:
+\paragraph{Adiabatic picture.} The difference between the two pulses can also be read in terms of adiabaticity; this interpretation is not given in Ref.~\cite{Langbehn}. While the coupling is on, the bare state $|{\downarrow_{\mathrm M}\downarrow_{\mathrm S}}\rangle$ of the pair block is dressed: the instantaneous eigenstate contains an admixture of order $\gamma/\delta_\mu$ of $|{\uparrow_{\mathrm M}\uparrow_{\mathrm S}}\rangle$, which is the counter-rotating (heating) process.
+\begin{itemize}
+\item \emph{Step: sudden switching.} At $t=0$ the bare state is projected onto the dressed states, leaving a real excitation of order $(\gamma/\delta_\mu)^2$, and the switch-off at $t=\tM$ does the same. This edge excitation does not depend on $\tM$. It produces the step tail $\gamma^2/x^2$ and the saturation $\Esi\simeq\gamma/\pi$ of Eq.~(20) of Ref.~\cite{Langbehn}.
+\item \emph{$\sin^2$: adiabatic switching.} If the switching is slow compared with the splitting, $\wS\tM\gg2\pi$, the state follows the dressed state and returns to the bare state when the coupling is switched off: the counter-rotating admixture stays virtual and is undone at the end of the collision. The residual heating comes only from the non-adiabatic remainder, the jump of $\ddot\gamma$ at the ends, and is suppressed by $(\Omega/x)^4=(2\pi/x\tM)^4$ relative to the step (Sec.~\ref{sec:heating-strong}).
+\end{itemize}
+In the language of Ref.~\cite{Langbehn}, smooth switching improves the effective rotating-wave approximation: the counter-rotating terms are removed adiabatically, increasingly well as $\tM$ grows, whereas with the step the abrupt edges spoil the suppression at any $\tM$.
+
+The same mechanism acts on the cooling block. Away from exact resonance, a slow and strong pulse also returns the exchange block to its bare state (adiabatic return, Sec.~\ref{sec:cooling}); only detunings $|x|\lesssim x_c=(\pi^2\gpk/\tM^2)^{1/3}$ still transfer population, whereas the sudden step transfers over a power-broadened window of width $\sim\gamma$. This is why the $\sin^2$ cooling area grows only as $\xi^{1/3}$ for $\xi\gg\pi$. The favourable regime is therefore the one in which the collision is adiabatic for the heating block, whose detuning is always at least $\wS$, but not for the cooling block near resonance: $2\pi/\tM,\,x_c\ll\wS$. The pulse then acts as a frequency filter whose width is set by its switching rate. This is the regime in which the $\sin^2$ front of Fig.~\ref{fig:tradeoff} lies orders of magnitude below the step; at the shortest $\tM$ neither block is adiabatic and the two fronts meet.
+
+A natural extension, not studied here, would use adiabaticity for cooling as well: sweeping the meter splitting during the collision makes the exchange-block detuning $\wM(t)-\wS$ cross zero, which gives a nearly complete adiabatic swap for any $\wS$ inside the sweep range, while the pair-block detuning $\wM(t)+\wS$ never crosses zero and the pair block stays adiabatic.
+
+\paragraph{Broad distribution of meter splittings.} For a distribution that is flat, $p(\wM)\simeq p_0$, over the range where $F_{\tM}$ is appreciable (Appendix~C~6), Eqs.~(C60)--(C63) follow by the same change of variables:
 \begin{equation}
   C\simeq p_0\,[2I-T],\qquad H\simeq p_0\,T,\qquad
   \Esi=\wS\frac{H}{C+H}\simeq\wS\frac{T}{2I},
