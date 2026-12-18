@@ -313,6 +313,18 @@ For a uniform distribution on $[0,\omega_{\mathrm M,\max}]$, Eq.~(C53) still app
 \end{equation*}
 for the rectangular pulse, Eq.~(21). This scaling uses $\xi\sim1$ and has not been optimised over $\xi$. It also assumes that $\wS\tM\gg2\pi$, which for modest targets $\Esi$ is not satisfied.
 
+\paragraph{Floor versus cooling time.}
+Comparing the two pulses at the same peak matches the RWA parameter $\gpk/\wS$, while comparing at the same area matches the rotation of a resonant collision, $\int\gamma\,dt$; neither matches the weak-coupling cooling rate, which is set by $\int\gamma^2dt$. A comparison free of that choice treats $\gpk$ and $\tM$ as free parameters and asks which pulse reaches the lower floor within a given cooling time. Figure~\ref{fig:tradeoff} does this with the exact averaged map, for $\wM$ uniform on $[0,8\wS]$, on a grid $\gpk\in[0.01,0.6]\wS$ and $\wS\tM\in[5,100]$. The cooling time is the $1/e$ time of the recurrence~(19), $\tau=\tM/[-\ln(1-C-H)]\simeq\tM/(C+H)$, and the floor is $\Esi=\wS H/(C+H)$. Each grid point is one dot. The lower envelope of each cloud (thick line) is the lowest floor that the pulse reaches within a given $\tau$, over all choices of $\gpk$ and $\tM$.
+
+The $\sin^2$ front lies below the step front at every cooling time except the shortest, $\tau\approx40/\wS$, where both pulses are strong and short and the two fronts meet. The gap grows with $\tau$: the lowest floors reachable within $\tau\le10^2$, $10^3$ and $10^4$ (in units of $1/\wS$) are $5\times10^{-2}$, $1.9\times10^{-2}$ and $6\times10^{-3}$ for the step, and $1.9\times10^{-3}$, $7\times10^{-6}$ and $1.7\times10^{-8}$ for $\sin^2$. The slopes of the fronts confirm the scalings of the previous paragraph: the step front falls as $\tau^{-1/2}$ (measured exponent 0.45), as Eq.~(21) of Ref.~\cite{Langbehn} implies, and the $\sin^2$ front as $\tau^{-5/2}$ (measured 2.6), the inverse of $N_\eta\tM\propto\Esi^{-2/5}$. The vertical columns of dots show why: at weak coupling the cooling time $\propto\tM/G\propto1/\gpk^2$ does not depend on $\tM$, while the floor falls with $\tM$, so at fixed $\gpk$ a longer collision lowers the floor for free until $\xi$ reaches a few. The flat bottom of the $\sin^2$ front near $7\times10^{-9}$ is the edge of the grid ($\wS\tM\le100$), not a floor of the pulse. All cooling times scale with the width of the distribution, $\tau\propto\omega_{\mathrm M,\max}$; the floors do not.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.88\textwidth]{fig_tradeoff}
+  \caption{Floor against cooling time for the step and the $\sin^2$ pulse, from the exact averaged map with $\wM$ uniform on $[0,8\wS]$. Dots: one choice of $(\gpk,\tM)$ each, on a grid $\gpk\in[0.01,0.6]\wS$ (10 values) and $\wS\tM\in[5,100]$ (15 values); thin lines join points of equal $\gpk$. Thick lines: lowest floor reached within a given cooling time (Pareto front). The bottom of the $\sin^2$ front is set by the grid limit $\wS\tM\le100$. New figure.}
+  \label{fig:tradeoff}
+\end{figure}
+
 \section{Conditions and open points}
 
 The derivation uses the following conditions. The heating tail requires $\gpk\ll\wS$ and $\wS\tM\gg2\pi$, which place the main spectral lobe of the pulse, of width $\sim4\pi/\tM$, below the gap. This is stronger than the condition $\wS\tM\gg1$ of Eq.~(20). The flat-distribution step requires $p(\wM)$ to be constant over the resonance window, of width $\max(\gpk,\tM^{-1})$ for $\xi\lesssim1$ and $x_c$ for $\xi\gg\pi$, and, through the heating integral, to extend down to $\wM\to0$; otherwise use Eq.~(17) with the integral for $H$ above. The large-$\xi$ form of $G$ requires $\xi\gg\pi$ and has relative corrections estimated as $O(\xi^{-2/3})$.
@@ -325,7 +337,7 @@ The following points are not addressed here:
 \item Imperfect meter preparation, Appendix~C~5. A thermal meter population $n_{\mathrm M}$ adds an upward process of order $n_{\mathrm M}$. With the counter-rotating tail now so strongly suppressed, this process may set the cooling limit in practice.
 \end{itemize}
 
-The numerical checks are in \texttt{sin2\_steady\_energy\_check.py} in the same folder as this note.
+The numerical checks are in \texttt{sin2\_steady\_energy\_check.py}, and Fig.~\ref{fig:tradeoff} is produced by \texttt{tradeoff.py} and \texttt{plot\_tradeoff.py}, in the same folder as this note.
 
 \begin{thebibliography}{9}
 \bibitem{Langbehn} J.~Langbehn, G.~Mouloudakis, E.~C.~King, R.~Menu, I.~Gornyi, G.~Morigi, Y.~Gefen, and C.~P.~Koch, \emph{Universal cooling of quantum systems via randomized measurements}, manuscript dated November 9, 2026 (version provided by the user). Equation and appendix numbers refer to this version.
