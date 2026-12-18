@@ -155,7 +155,14 @@ For a distribution that is flat, $p(\wM)\simeq p_0$, over the range where $F_{\t
   C\simeq p_0\,[2I-T],\qquad H\simeq p_0\,T,\qquad
   \Esi=\wS\frac{H}{C+H}\simeq\wS\frac{T}{2I},
 \end{equation}
-which is Eq.~\eqref{eq:E-general}, with $I$ and $T$ defined as in Eqs.~(C58)--(C59). The cooling integral $2I=\int_{-\infty}^{\infty}F_{\tM}\,dx$ is the full resonance area. The heating integral $T$ is the far tail beyond $\wS$. The remaining task is to evaluate these two integrals for the pulse~\eqref{eq:pulse}.
+which is Eq.~\eqref{eq:E-general}, with $I$ and $T$ defined as in Eqs.~(C58)--(C59). The cooling integral $2I=\int_{-\infty}^{\infty}F_{\tM}\,dx$ is the full resonance area. The heating integral $T$ is the far tail beyond $\wS$. Figure~\ref{fig:P} shows both probabilities as functions of the meter splitting: $C(\wM)$ is a resonance peak at $\wM=\wS$, and $H(\wM)$ is the same function seen from a distance $2\wS$ away from its peak. The cooling area sets how fast the system cools; the ratio of the heating area to the cooling area sets the floor, $\Esi/\wS\simeq T/(2I)$. The step has twice the cooling area of the $\sin^2$ pulse at the same peak, but a heating area more than $10^3$ times larger, so its floor is higher. The remaining task is to evaluate these two integrals for the pulse~\eqref{eq:pulse}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_P}
+  \caption{Cooling and heating probability per collision as functions of the meter splitting, for the step (left) and the $\sin^2$ pulse (right) at the same peak coupling $\gpk=0.1\wS$ and $\wS\tM=20$ ($\xi=2$), from the exact block propagator. Boxes: areas $\int d\wM/\wS$ over the plotted range $[0,4\wS]$. The step cools twice as much per collision, but the ratio of cooling to heating area, which sets the floor, is 52 for the step and $3\times10^4$ for $\sin^2$. New figure.}
+  \label{fig:P}
+\end{figure}
 
 $F_{\tM}(x)$ depends on $x$ and $\gpk$ only through $x\tM$ and the peak area $\xi=\gpk\tM$, Eq.~\eqref{eq:xi}. Hence
 \begin{equation}
@@ -278,7 +285,14 @@ Inserting Eqs.~\eqref{eq:G-def} and~\eqref{eq:T} into Eq.~\eqref{eq:E-general} g
   \simeq\frac{2\pi^4}{5}\,\frac{(\gpk/\wS)^2}{(\wS\tM)^3\,G(\gpk\tM)}\left[1+\frac{5\sin\Phi_{\mathrm S}}{\wS\tM}\right].
   \label{eq:E-final}
 \end{equation}
-This is the analogue of Eq.~(20), valid for any $\xi$ as long as $\gpk\ll\wS$ and $\wS\tM\gg2\pi$. The universal function $G$ replaces $\tfrac{\pi}{2}\xi\mathcal J(\xi)$, and the tail $T\propto\gpk^2\tM^{-4}$ replaces $\gamma^2/(2\wS)$. Its weak- and strong-pulse limits are Eqs.~\eqref{eq:E-weak} and~\eqref{eq:E-strong}, quoted together in Eq.~\eqref{eq:E-limits}; between them, for $\xi\sim1$--$10$, $G$ is known only numerically (Fig.~\ref{fig:G}).
+This is the analogue of Eq.~(20), valid for any $\xi$ as long as $\gpk\ll\wS$ and $\wS\tM\gg2\pi$. The universal function $G$ replaces $\tfrac{\pi}{2}\xi\mathcal J(\xi)$, and the tail $T\propto\gpk^2\tM^{-4}$ replaces $\gamma^2/(2\wS)$. Its weak- and strong-pulse limits are Eqs.~\eqref{eq:E-weak} and~\eqref{eq:E-strong}, quoted together in Eq.~\eqref{eq:E-limits}; between them, for $\xi\sim1$--$10$, $G$ is known only numerically (Fig.~\ref{fig:G}). Figure~\ref{fig:Egamma} shows Eq.~\eqref{eq:E-final}, with the exact $G$ and the first-order $T$, as a function of $\wS\tM$ for three peak couplings, together with Eq.~(20) for the step at the same peak. The step energy stays at $10^{-2}$--$10^{-1}$ and grows with $\gpk$; the $\sin^2$ energy falls by orders of magnitude with $\tM$. As long as $\xi$ is at most a few, the $\sin^2$ curves for different $\gpk$ coincide: the coupling drops out, as Eq.~\eqref{eq:E-weak} predicts for $\xi\ll1$. For $\xi\gtrsim\pi$ (right of the squares) they separate, roughly as $\gpk^{5/3}$ of Eq.~\eqref{eq:E-strong}, and show the peaks of $1/[1+R\cos(\xi/2-\varphi)]$, where switch-on and switch-off transitions interfere destructively. The curve for $\gpk=0.3\wS$ is at the edge of the condition $\gpk\ll\wS$, and all curves below $\wS\tM\approx15$ at the edge of $\wS\tM\gg2\pi$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.85\textwidth]{fig_Egamma}
+  \caption{Steady-state energy as a function of $\wS\tM$ for three peak couplings. Solid: $\sin^2$ pulse, Eq.~\eqref{eq:E-final} with the exact $G(\xi)$ and the first-order tail integrated numerically. Dashed: step at the same peak, Eq.~(20) of Ref.~\cite{Langbehn}. Circles and squares mark $\xi=\gpk\tM=1$ and $\pi$ on each curve. New figure.}
+  \label{fig:Egamma}
+\end{figure}
 
 \paragraph{Comparison with Eq.~(20).}
 For the rectangular pulse $\Esi\simeq\gamma/[\pi\mathcal J(\gamma\tM)]$, which is $1/(\pi\tM)$ for $\gamma\tM\ll1$ and saturates at $\gamma/\pi$ for $\gamma\tM\gg1$. For the $\sin^2$ pulse with $\xi\ll1$, the energy is again independent of $\gpk$, as in the rectangular case, but falls off as $\tM^{-5}$ instead of $\tM^{-1}$. The ratio of the two is $\tfrac{32\pi^4}{15}(\wS\tM)^{-4}$, about $10^{-3}$ at $\wS\tM=20$. For $\xi\gg\pi$ there is no floor at $\gpk/\pi$. The energy keeps decreasing as $\tM^{-10/3}$, because both $T$ and $I$ decrease with $\tM$ but $T$ decreases faster. The coupling strength no longer sets a cooling limit for a single qubit. Within the conditions below, the residual energy is set by the switching rate $2\pi/\tM$ relative to the gap.

@@ -128,6 +128,58 @@ def fig_E():
     print("exact-map points:", dict(zip(tm_pts.tolist(), E_pts.tolist())))
 
 
+def fig_P(gpk=0.1, tM=20.0, wS=1.0):
+    """Fig.: cooling and heating probability per collision vs meter splitting, sin^2 and step."""
+    wM = np.linspace(0.0, 4.0, 4001) * wS
+    fig, axs = plt.subplots(1, 2, figsize=(7.2, 3.1), sharey=True)
+    out = {}
+    for ax, shape, title in zip(axs, ("step", "sin2"), ("step", r"$\sin^2$")):
+        nst = int(12 * 5 * tM) + 200
+        Pc = P_pulse(wM - wS, gpk, tM, nsteps=nst, shape=shape)
+        Ph = P_pulse(wM + wS, gpk, tM, nsteps=nst, shape=shape)
+        ax.semilogy(wM / wS, Pc, color=C1, lw=1.5, label=r"$P_{\rm cool}=F_{t_M}(\omega_{\rm M}-|\omega_{\rm S}|)$")
+        ax.semilogy(wM / wS, Ph, color=C2, lw=1.5, label=r"$P_{\rm heat}=F_{t_M}(\omega_{\rm M}+|\omega_{\rm S}|)$")
+        Ac, Ah = np.trapezoid(Pc, wM) / wS, np.trapezoid(Ph, wM) / wS
+        ax.text(0.97, 0.96, f"cooling area {Ac:.3f}\nheating area {Ah:.1e}\nratio {Ac/Ah:.0f}",
+                transform=ax.transAxes, ha="right", va="top", fontsize=8,
+                bbox=dict(facecolor="white", edgecolor="#c2c2c2", boxstyle="round,pad=0.3"))
+        ax.set_ylim(1e-12, 2); ax.set_xlim(0, 4)
+        ax.set_title(title + rf", $\gamma_{{\rm pk}}={gpk}|\omega_{{\rm S}}|$, $|\omega_{{\rm S}}|t_M={tM:.0f}$", fontsize=9.5, loc="left")
+        ax.set_xlabel(r"$\omega_{\rm M}/|\omega_{\rm S}|$")
+        out[shape] = (np.trapezoid(Pc, wM), np.trapezoid(Ph, wM))
+    axs[0].set_ylabel("probability per collision")
+    h, l = axs[0].get_legend_handles_labels()
+    fig.legend(h, l, frameon=False, fontsize=8, loc="lower center", ncol=2)
+    fig.tight_layout(rect=(0, 0.1, 1, 1)); fig.savefig("fig_P.pdf"); fig.savefig("fig_P.png", dpi=180)
+    print("areas (cool, heat) on [0, 4|wS|]:", out)
+
+
+def fig_Egamma(wS=1.0):
+    """Fig.: steady energy vs |wS| tM for several peak couplings, sin^2 vs step."""
+    gammas = (0.03, 0.1, 0.3); cols = (C1, C2, C3)
+    tMs = np.geomspace(8, 150, 45)
+    fig, ax = plt.subplots(figsize=(6.4, 4.0))
+    for g, c in zip(gammas, cols):
+        Es = np.array([T_first_order(g, t) / (G_num(g * t) / t) for t in tMs])
+        Er = np.array([E_rect_eq20(g, t) for t in tMs])
+        ax.loglog(tMs, Er, color=c, lw=1.4, ls="--")
+        ax.loglog(tMs, Es, color=c, lw=1.8, label=rf"$\gamma_{{\rm pk}}={g}\,|\omega_{{\rm S}}|$")
+        for xi, mk in ((1.0, "o"), (np.pi, "s")):
+            t = xi / g
+            if tMs[0] <= t <= tMs[-1]:
+                ax.plot(t, np.interp(np.log(t), np.log(tMs), Es), mk, color=c, ms=5, mfc="white", mew=1.3)
+                ax.plot(t, E_rect_eq20(g, t), mk, color=c, ms=5, mfc="white", mew=1.3)
+    from matplotlib.lines import Line2D
+    extra = [Line2D([], [], color="#666666", lw=1.8, label=r"$\sin^2$, $t_M T/G(\xi)$"),
+             Line2D([], [], color="#666666", lw=1.4, ls="--", label="step, Eq. (20) of Ref. [1]"),
+             Line2D([], [], marker="o", ls="", color="#666666", mfc="white", label=r"$\xi=1$"),
+             Line2D([], [], marker="s", ls="", color="#666666", mfc="white", label=r"$\xi=\pi$")]
+    h, l = ax.get_legend_handles_labels()
+    ax.legend(h + extra, l + [e.get_label() for e in extra], frameon=False, fontsize=8, loc="lower left", ncol=2)
+    ax.set_xlabel(r"$|\omega_{\rm S}|\,t_M$"); ax.set_ylabel(r"$E_{\rm S,\infty}/|\omega_{\rm S}|$")
+    fig.tight_layout(); fig.savefig("fig_Egamma.pdf"); fig.savefig("fig_Egamma.png", dpi=180)
+
+
 if __name__ == "__main__":
     import sys
     which = sys.argv[1] if len(sys.argv) > 1 else "all"   # "G", "E" or "all"
@@ -136,3 +188,7 @@ if __name__ == "__main__":
         fig_G()
     if which in ("E", "all"):
         fig_E()
+    if which in ("P", "all"):
+        fig_P()
+    if which in ("Eg", "all"):
+        fig_Egamma()
